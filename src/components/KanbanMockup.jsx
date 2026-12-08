@@ -46,16 +46,16 @@ function MockColumn({ title, count, accentClass, cards, done }) {
   );
 }
 
-export function KanbanMockup() {
+export function KanbanMockup({ hideChrome }) {
   return (
-    <div className="kanban-mockup">
-      {/* Window chrome */}
+    <div className="kanban-mockup" style={hideChrome ? { borderRadius: 0 } : {}}>
+      {/* Window chrome */}{!hideChrome && (
       <div className="kanban-mockup__chrome">
         <span className="chrome-dot chrome-dot--red" />
         <span className="chrome-dot chrome-dot--yellow" />
         <span className="chrome-dot chrome-dot--green" />
         <span className="chrome-label">FlowState — Tasks</span>
-      </div>
+      </div>)}
 
       {/* Board */}
       <div className="kanban-mockup__board">
@@ -82,3 +82,4 @@ export function KanbanMockup() {
     </div>
   );
 }
+

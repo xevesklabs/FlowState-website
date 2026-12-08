@@ -7,6 +7,7 @@ import './Hero.css';
 export default function Hero() {
   const mockupRef = useRef(null);
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
+  const [activeTab, setActiveTab] = useState('Dashboard');
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -83,15 +84,19 @@ export default function Hero() {
             }}
             aria-hidden="true"
           >
-            <div className="hero__mockup-chrome">
+                        <div className="hero__mockup-chrome">
               <div className="chrome-dots">
                 <span className="chrome-dot red" />
                 <span className="chrome-dot yellow" />
                 <span className="chrome-dot green" />
               </div>
+              <span className="hero__mockup-title font-mono">
+                FlowState - {activeTab}
+              </span>
+              <div className="hero__mockup-spacer" />
             </div>
             <div className="hero__mockup-content">
-              <DashboardMockup />
+              <DashboardMockup activeTab={activeTab} onTabChange={setActiveTab} />
             </div>
           </div>
         </div>
@@ -99,3 +104,4 @@ export default function Hero() {
     </section>
   );
 }
+

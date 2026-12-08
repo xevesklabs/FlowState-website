@@ -127,9 +127,11 @@
   display: flex;
   align-items: center;
   padding: 0 1rem;
+  justify-content: space-between;
 }
 
 .chrome-dots {
+  width: 60px;
   display: flex;
   gap: 6px;
 }
@@ -145,7 +147,7 @@
 
 .hero__mockup-content {
   position: relative;
-  height: 500px; /* Base height for hero representation */
+  height: auto;
   overflow: hidden;
 }
 
@@ -154,6 +156,19 @@
     padding-top: 4rem;
   }
   .hero__mockup-content {
-    height: 350px;
+    height: auto;
   }
 }
+
+.hero__mockup-title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-grow: 1;
+  text-align: center;
+}
+
+.hero__mockup-spacer {
+  width: 60px;
+}
+
+
