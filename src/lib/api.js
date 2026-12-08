@@ -1,7 +1,5 @@
 // API configuration
-// Set VITE_API_URL in your .env file when flowstate-api is deployed.
-// e.g. VITE_API_URL=https://your-api.onrender.com
-// TODO: Replace localhost:5000 with your deployed flowstate-api URL
+// Set VITE_API_URL in .env (local) or Vercel env vars (production).
 
 export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
