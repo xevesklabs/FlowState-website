@@ -5,6 +5,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.1.0] - Starlight Overhaul & Interactive Showcase
+
+### Added
+- **Starlight Visual Identity:** Overhauled root tokens in `src/index.css` to pure black (`#000000`) and star-white monochrome (`#FFFFFF` / `#F4F4F1` / `#D4D6D3`), replacing the previous Midnight/green/violet accents across sections and mockup components.
+- **Canvas Starfield:** Added `<Starfield />` (`src/components/Starfield.jsx`) mounted globally in `App.jsx` with transparent section backgrounds.
+- **Brand Assets:** Added `process_logo.py`, `public/logo.png` (used in `Navbar` and `index.html` favicon), and `public/favicon.jpg`.
+- **Interactive Hero & Showcase Mockups:** Made `DashboardMockup` sidebar tabs (`Dashboard`, `Tasks`, `Pomodoro`, `Notes`) clickable to switch embedded views live, syncing the centered window header title in both `Hero.jsx` and `Showcase.jsx`.
+
+### Changed
+- **Showcase Layout & Sizing:** Centered the Showcase section subheading, removed the duplicate lower window header/dots on `KanbanMockup` via `hideChrome`, and switched `Showcase` and `DashboardMockup` containers to CSS Grid `grid-area: 1 / 1` layering so all tabs keep the exact Dashboard height without scrollbars or bottom gaps.
+- **Navbar:** Removed the redundant text `Download` link in favor of the primary CTA button and added the `logo.png` brand mark.
+- **API Configuration:** Kept `http://localhost:5000` as the safe local fallback in `src/lib/api.js` and `.env.example` while supporting `VITE_API_URL` via `.env` locally and Vercel environment variables in production.
+
+### Fixed
+- **Vercel Production Build:** Restored a missing closing brace in `.hero` inside `src/sections/Hero.css` that broke LightningCSS minification (`Unknown at rule: @keyframes`).
+
+---
+
 ## [1.0.0] - 2026-09-16
 
 ### Added

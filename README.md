@@ -11,7 +11,7 @@ The official marketing site for **FlowState** — an offline-first, local-first 
 
 FlowState is a zero-latency desktop productivity app. All your tasks, habits, notes, and Pomodoro sessions live entirely on your device using IndexedDB. No cloud. No subscriptions. No privacy trade-offs.
 
-This repository is the **marketing website** — a React + Vite single-page app that showcases the product and hosts the download link.
+This repository is the **marketing website** — a React + Vite single-page app styled in the Starlight monochrome aesthetic that showcases the product and links to the Windows installer via `flowstate-api`.
 
 ---
 
@@ -19,11 +19,11 @@ This repository is the **marketing website** — a React + Vite single-page app 
 
 | Layer | Tech |
 |---|---|
-| Frontend | React 19 + Vite |
-| Styling | Pure CSS (Custom Midnight Theme) |
+| Frontend | React 19 + Vite 8 |
+| Styling | Pure CSS (Starlight Monochrome Theme + HTML5 Canvas `<Starfield />`) |
 | Icons | Lucide React |
 | Fonts | Playfair Display · JetBrains Mono · Inter |
-| Backend API | `flowstate-api` (separate repo) — Express + Node + MongoDB |
+| Backend API | `flowstate-api` (separate repo) — Express + Node + MongoDB Atlas |
 | Deployment | Vercel → `flowstate.xevesk.com` |
 
 ---
@@ -32,36 +32,45 @@ This repository is the **marketing website** — a React + Vite single-page app 
 
 ```
 flowstate-website/
-├── index.html                        # Entry HTML with SEO + Open Graph meta
+├── index.html                        # Entry HTML with SEO, Open Graph & JSON-LD meta
 ├── vite.config.js                    # Vite + @vitejs/plugin-react
 ├── package.json
+├── process_logo.py                   # Logo transparency/asset helper script
 ├── .gitignore
 ├── .env.example                      # Environment variable template
 ├── README.md
 ├── docs/
 │   ├── architecture.md               # Technical architecture reference
 │   └── changelog.md                  # Full feature history
+├── public/
+│   ├── logo.png                      # FlowState navbar & favicon icon
+│   ├── favicon.jpg                   # Legacy favicon asset
+│   ├── icons.svg
+│   ├── robots.txt
+│   └── sitemap.xml
 └── src/
     ├── main.jsx                      # React root
-    ├── App.jsx                       # Layout, section assembly, scroll-reveal
-    ├── index.css                     # Design tokens + global styles
+    ├── App.jsx                       # Layout, Starfield, cursor atmosphere, scroll-reveal
+    ├── index.css                     # Starlight design tokens + global styles
     ├── lib/
     │   └── api.js                    # API base URL + endpoint map
     ├── hooks/
     │   └── useDownloadCount.js       # Live download count from flowstate-api
     ├── components/
     │   ├── Navbar.jsx / .css         # Sticky glassmorphism top navbar
-    │   ├── Footer.jsx / .css         # 3-column footer with social links
-    │   ├── KanbanMockup.jsx / .css   # CSS Kanban board replica
-    │   ├── DashboardMockup.jsx / .css# CSS Dashboard screen replica
+    │   ├── Footer.jsx / .css         # Brand column, nav links
+    │   ├── Starfield.jsx             # Animated HTML5 Canvas starfield backdrop
+    │   ├── DashboardMockup.jsx / .css# Interactive multi-tab Dashboard screen replica
+    │   ├── KanbanMockup.jsx / .css   # CSS Kanban board replica (supports hideChrome)
     │   ├── NotesMockup.jsx / .css    # CSS Notes screen replica
     │   └── PomodoroMockup.jsx / .css # CSS Pomodoro timer replica
     └── sections/
-        ├── Hero.jsx / .css           # Above-the-fold hero
+        ├── Hero.jsx / .css           # Above-the-fold hero with interactive DashboardMockup
         ├── Stats.jsx / .css          # 4-item horizontal trust bar
         ├── Features.jsx / .css       # Asymmetric bento feature grid
-        ├── Showcase.jsx / .css       # Tab switcher + app screen viewer
-        └── Download.jsx / .css       # Download CTA + OS selector
+        ├── Philosophy.jsx / .css     # Local-first architecture manifesto
+        ├── Showcase.jsx / .css       # Tab switcher + consistent-height app frame
+        └── Download.jsx / .css       # FLOWSTATE.EXE card, download CTA & OS list
 ```
 
 ---
@@ -77,8 +86,7 @@ npm install
 ```bash
 cp .env.example .env
 ```
-Open `.env` and set `VITE_API_URL` to your deployed `flowstate-api` URL.  
-Leave it as `http://localhost:5000` if running the API locally.
+Open `.env` and set `VITE_API_URL` to your deployed `flowstate-api` URL (or leave it as `http://localhost:5000` if running the API locally).
 
 **3. Start the dev server:**
 ```bash
@@ -89,7 +97,7 @@ npm run dev
 **4. Production build:**
 ```bash
 npm run build
-# Output: dist/ — ~219kB JS (68kB gzipped), ~25kB CSS
+# Output: dist/ — ~224kB JS (~70kB gzipped), ~30kB CSS (~6.4kB gzipped)
 
 npm run preview   # Preview the production build locally
 ```
@@ -104,7 +112,7 @@ npm run preview   # Preview the production build locally
 |---|---|---|
 | `VITE_API_URL` | Base URL of the deployed `flowstate-api` | `http://localhost:5000` |
 
-> ⚠️ Never commit `.env`. It is gitignored. Use `.env.example` as the template.
+> ⚠️ Never commit `.env`. It is gitignored. Use `.env.example` as the template, and set `VITE_API_URL` in Vercel's environment variables for production deployments.
 
 ---
 
@@ -112,13 +120,14 @@ npm run preview   # Preview the production build locally
 
 | Section | Description |
 |---|---|
-| **Navbar** | Sticky top bar with scroll-aware glassmorphism and Download CTA |
-| **Hero** | Full-bleed headline, dual CTA pair, floating Kanban mockup |
+| **Navbar** | Sticky top bar with FlowState icon + wordmark, nav links, and Download CTA |
+| **Hero** | Editorial headline, dual CTA pair, trust strip, and interactive `DashboardMockup` window |
 | **Stats** | 4-item trust bar: Offline · Zero Latency · Private · Free |
 | **Features** | Asymmetric bento grid showcasing all 6 app modules |
-| **Showcase** | Tab switcher (Dashboard / Tasks / Notes / Pomodoro) with app frame |
-| **Download** | Conversion CTA, platform selector, live download count |
-| **Footer** | Brand column, product + developer links, social icons |
+| **Philosophy** | Local-first manifesto explaining zero-cloud on-device data flow |
+| **Showcase** | Tab switcher (Dashboard / Tasks / Notes / Pomodoro) with interactive sidebar & locked Dashboard height |
+| **Download** | `FLOWSTATE.EXE` card, live download count, and OS availability list |
+| **Footer** | Brand wordmark, tagline, and quick navigation links |
 
 ---
 
@@ -126,8 +135,8 @@ npm run preview   # Preview the production build locally
 
 1. Push this repo to GitHub (`github.com/xevesklabs/FlowState-website`)
 2. Connect it to [Vercel](https://vercel.com)
-3. Set `VITE_API_URL` as an environment variable in the Vercel dashboard
-4. In your domain registrar (xevesk.com DNS), add:
+3. Set `VITE_API_URL` as an environment variable in the Vercel dashboard (Production and Preview)
+4. In your domain registrar (`xevesk.com` DNS), add:
    ```
    CNAME  flowstate  →  cname.vercel-dns.com
    ```
@@ -139,11 +148,11 @@ npm run preview   # Preview the production build locally
 
 The Download button calls:
 ```
-GET https://your-api.onrender.com/api/downloads/windows
+GET ${VITE_API_URL}/api/downloads/windows
 ```
-The API increments the MongoDB download counter, then redirects the user to the `.exe` installer. If the API is missing a database connection locally, it will provide dummy data to prevent errors.
+The API increments the MongoDB download counter, then redirects the user to the `.exe` installer on GitHub Releases.
 
-The live download count widget calls `GET /api/stats` to aggregate the total downloads. It silently hides itself gracefully if the API goes offline, ensuring the marketing site never looks broken.
+The live download count widget calls `GET /api/stats` to aggregate total downloads. It silently hides itself if the API is unreachable, ensuring the marketing site degrades gracefully.
 
 User productivity data (tasks, habits, notes) **never** touches this website or API — it stays entirely on the user's device inside the desktop app.
 
@@ -151,5 +160,5 @@ User productivity data (tasks, habits, notes) **never** touches this website or 
 
 ## Documentation
 
-- [`docs/architecture.md`](docs/architecture.md) — component tree, design system, conventions
+- [`docs/architecture.md`](docs/architecture.md) — component tree, Starlight design system, conventions
 - [`docs/changelog.md`](docs/changelog.md) — full feature history

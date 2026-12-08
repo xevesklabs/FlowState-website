@@ -2,7 +2,7 @@
 
 ## Overview
 
-`flowstate-website` is the **React 19 + Vite** marketing site for the FlowState desktop productivity app. It is the frontend (R) layer of the broader MERN stack, split across two repositories:
+`flowstate-website` is the **React 19 + Vite 8** marketing site for the FlowState desktop productivity app. It is the frontend (R) layer of the ecosystem, paired with `flowstate-api`:
 
 | Repo | Role | Stack |
 |---|---|---|
@@ -17,11 +17,12 @@
 index.html → src/main.jsx → src/App.jsx
 ```
 
-`App.jsx` does two things:
-1. Renders the full page by composing all section components in order.
-2. Runs a single global `useScrollReveal()` hook that attaches one `IntersectionObserver` to every `.reveal` element on the page, adding `.visible` when they enter the viewport (threshold `0.12`) and then `unobserve`s them. This drives all scroll-entrance animations site-wide.
+`App.jsx` coordinates the full page:
+1. Mounts global background layers (`.grain-overlay`, `<CursorAtmosphere />` driving `#cursor-glow`, and `<Starfield />` canvas).
+2. Composes `Navbar`, all six main page sections, and `Footer`.
+3. Runs `useScrollReveal()`, attaching a single `IntersectionObserver` to every `.reveal` element (threshold `0.12`), adding `.visible` on entry, and unobserving afterward.
 
-> **Note on icons:** This project uses `lucide-react v1`. Some icons available in older versions (`Github`, `Twitter`) have been removed. Use `ExternalLink` and `XIcon` for social links. Always verify icon availability with `node -e "const l = require('./node_modules/lucide-react/dist/cjs/lucide-react.js'); console.log(Object.keys(l).filter(k => k === 'YourIconName'))"` before adding new icons.
+> **Note on icons:** This project uses `lucide-react v1`. Some icons available in older versions (`Github`, `Twitter`) have been removed. Use `ExternalLink` and `XIcon` for social links.
 
 ---
 
@@ -29,89 +30,95 @@ index.html → src/main.jsx → src/App.jsx
 
 ```
 App.jsx
-├── <div class="grain-overlay" />        Fixed noise texture (opacity 0.025, pointer-events: none)
-├── Navbar                               Sticky scroll-aware glassmorphism top bar
+├── <div class="grain-overlay" />        Fixed subtle noise texture (opacity 0.025, pointer-events: none)
+├── CursorAtmosphere                     Smooth rAF cursor radial light (respects prefers-reduced-motion)
+├── Starfield                            HTML5 Canvas twinkling star backdrop
+├── Navbar                               Sticky scroll-aware glassmorphism top bar with /logo.png
 ├── main
-│   ├── Hero                             Above-the-fold with floating KanbanMockup
+│   ├── Hero                             Above-the-fold hero with interactive DashboardMockup + 3D tilt
 │   ├── Stats                            4-item horizontal trust bar
 │   ├── Features                         Asymmetric 3-column bento grid
-│   ├── Showcase                         Tab switcher + app screen mockup viewer
-│   └── Download                         Conversion CTA + OS platform pills
-└── Footer                               Brand column, link groups, social icons
+│   ├── Philosophy                       Local-first, zero-cloud data flow manifesto
+│   ├── Showcase                         Tab switcher + CSS Grid app screen mockup viewer
+│   └── Download                         FLOWSTATE.EXE card, download CTA, live count & OS pills
+└── Footer                               Brand wordmark, tagline, navigation links
 ```
 
 ---
 
 ## CSS Mockup Components
 
-Pure-CSS replicas of the FlowState app screens. Used in the Hero and Showcase sections. Swappable for real screenshots by replacing the component with an `<img>` tag.
+Pure-CSS replicas of the FlowState desktop screens, used in both `Hero` and `Showcase`:
 
 | Component | Renders | Key Details |
 |---|---|---|
-| `KanbanMockup` | 3-column Kanban board | Window chrome, task cards, priority/OVR badges |
-| `DashboardMockup` | Dashboard overview | Sidebar nav, 30-day heatmap (4 levels), urgent tasks, habit checklist |
-| `NotesMockup` | Split-pane notes | Sidebar list with pin badge, rich-text editor, blinking green cursor |
-| `PomodoroMockup` | Pomodoro timer | SVG circular progress ring, mode tabs, controls, daily stats row |
+| `DashboardMockup` | Interactive app shell | Sidebar nav (`Dashboard`, `Tasks`, `Pomodoro`, `Notes`), 30-day monochrome heatmap, urgent tasks with `OVR` badges, habit checklist, and CSS Grid `.dash-content-pane` layering that locks the window to Dashboard height across all sidebar tabs |
+| `KanbanMockup` | 3-column Kanban board | Task columns (`TO DO`, `IN PROGRESS`, `DONE`), priority/deadline badges, and `hideChrome` prop when embedded inside `Hero` or `Showcase` |
+| `NotesMockup` | Split-pane notes | Sidebar list with `PIN` badge, rich-text editor, blinking cursor |
+| `PomodoroMockup` | Pomodoro timer | SVG circular progress ring (72%), mode tabs, controls, daily stats row |
 
 ---
 
-## Design System
+## Design System (Starlight Monochrome)
 
-All design tokens are CSS custom properties in `src/index.css`, mirroring the FlowState desktop app palette for brand cohesion.
+All design tokens are CSS custom properties in `src/index.css`:
 
 ### Colour Palette
 ```css
-/* Backgrounds */
---bg-void:    #030303;
---bg-darker:  #050505;
---bg-dark:    #0a0a0a;
---bg-panel:   #111111;
---bg-raised:  #161616;
+/* Sky / Backgrounds */
+--bg-void:   #000000;
+--bg-black:  #020202;
+--bg-deep:   #050505;
+--bg-panel:  #080808;
+--bg-raised: #0C0C0C;
 
 /* Borders */
---border-dim:    #1a1a1a;
---border-color:  #222222;
---border-bright: #333333;
+--border-ghost:   #15181C;
+--border-subtle:  #20242A;
+--border-visible: #2B3037;
 
-/* Text */
---text-primary:   #ebebeb;
---text-secondary: #888888;
---text-muted:     #444444;
+/* Text & Starlight */
+--star-white:     #FFFFFF;
+--text-primary:   #F4F4F1;
+--text-secondary: #B8BAB8;
+--text-muted:     #70747A;
+--silver:         #D4D6D3;
+--silver-dim:     #979B9A;
+--starlight-warm: #ECEAE3;
 
-/* Accents */
---accent-green:  #5c8a63;
---accent-red:    #b84b4b;
---accent-orange: #c27d38;
---accent-blue:   #4a6fa5;
+/* Semantic Accents */
+--success: #8EA997;
+--warning: #C8A56B;
+--danger:  #C96F78;
 ```
+
+*(Legacy token aliases like `--bg-dark`, `--accent-green`, `--accent-blue`, and `--moonlight` map onto the Starlight monochrome scale for backwards compatibility across components.)*
 
 ### Typography
 ```css
 --font-serif: 'Playfair Display', Georgia, serif;   /* Section headings, hero, logo */
---font-sans:  'Inter', sans-serif;                   /* Body text, buttons */
---font-mono:  'JetBrains Mono', monospace;           /* Labels, badges, code, stats */
+--font-sans:  'Inter', sans-serif;                  /* Body text, buttons */
+--font-mono:  'JetBrains Mono', monospace;          /* Labels, badges, code, window titles */
 ```
 
-### Scroll-Reveal System
-- Elements tagged `.reveal` start hidden: `opacity: 0; transform: translateY(24px)`.
-- Global `IntersectionObserver` in `App.jsx` toggles `.visible` when elements enter viewport.
-- Stagger via `.reveal-delay-1` → `.reveal-delay-5` (100ms increments via `transition-delay`).
-- Each element is `unobserve`d after becoming visible — no repeated triggering.
-
-### Grain Overlay
-Fixed `div.grain-overlay` using an inline SVG `feTurbulence` noise filter at `opacity: 0.025`. Covers the full viewport, `pointer-events: none`, `z-index: 9999`. Adds subtle film-grain depth without affecting any interaction.
+### Scroll-Reveal & Motion
+- Elements tagged `.reveal` start at `opacity: 0; transform: translateY(24px)` and transition to `.visible` via `IntersectionObserver`.
+- Stagger delays via `.reveal-delay-1` → `.reveal-delay-5` (`100ms` increments).
+- `@media (prefers-reduced-motion: reduce)` collapses transition durations, forces `.reveal` visible, and disables cursor parallax/glow animations.
 
 ### Button Variants
-- `.btn-primary` — green fill, glow `box-shadow` on hover, `translateY(-1px)` lift
-- `.btn-ghost` — transparent, `border-color` brightens on hover
+- `.btn-primary` — high-contrast `--text-primary` / `--star-white` fill with `--bg-black` text and subtle white glow on hover
+- `.btn-ghost` — transparent with `--border-color` border that brightens on hover
 
 ---
 
-## State Management
+## State Management & Sizing
 
-- No global state library. All state is local `useState` / `useEffect` per component.
-- `Showcase.jsx` manages the active tab with a single `useState('dashboard')`.
-- `useDownloadCount` is the only hook making a network request.
+- No global state library; all state uses local React `useState` / `useEffect`.
+- **`Hero.jsx`:** Holds `activeTab` (`'Dashboard'` by default) and passes `activeTab` + `onTabChange` to `DashboardMockup` so sidebar clicks update the centered window title (`FlowState - {activeTab}`).
+- **`Showcase.jsx`:** Tracks both the top tab (`active`) and the embedded Dashboard sidebar tab (`dashTab`), updating the window chrome (`FlowState — {windowTitle}`) and resetting `dashTab` to `'Dashboard'` when re-selecting the Dashboard tab.
+- **Consistent Window Height:** Both `.showcase__screens` (`Showcase.css`) and `.dash-content-pane` (`DashboardMockup.css`) use CSS Grid `grid-area: 1 / 1` layering instead of hardcoded pixel heights or scrollbars, keeping every tab matched to the full height of the Dashboard screen without clipping or trailing gaps.
+- **`useDownloadCount`:** The sole network hook (`GET /api/stats`), failing silently when the API is unavailable.
 
 ---
 
@@ -120,68 +127,19 @@ Fixed `div.grain-overlay` using an inline SVG `feTurbulence` noise filter at `op
 `src/lib/api.js` centralises all endpoint URLs:
 
 ```js
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export const endpoints = {
   downloadWindows: `${API_BASE}/api/downloads/windows`,
   downloadMac:     `${API_BASE}/api/downloads/mac`,
   downloadLinux:   `${API_BASE}/api/downloads/linux`,
+  telemetryPing:   `${API_BASE}/api/telemetry/ping`,
   stats:           `${API_BASE}/api/stats`,
 };
 ```
 
-### useDownloadCount Hook
-Fetches `GET /api/stats` on mount. Returns `{ count, loading, error }`.  
-Silently fails — if the API is offline, `count` stays `null` and the counter widget hides itself rather than showing an error.
-
----
-
-## Full Folder Structure
-
-```
-flowstate-website/
-├── index.html                        SEO + OG meta + font preconnects
-├── vite.config.js                    Vite + @vitejs/plugin-react
-├── package.json
-├── .gitignore
-├── .env.example
-├── README.md
-├── docs/
-│   ├── architecture.md               This file
-│   └── changelog.md
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── index.css
-    ├── lib/
-    │   └── api.js
-    ├── hooks/
-    │   └── useDownloadCount.js
-    ├── components/
-    │   ├── Navbar.jsx / .css
-    │   ├── Footer.jsx / .css
-    │   ├── KanbanMockup.jsx / .css
-    │   ├── DashboardMockup.jsx / .css
-    │   ├── NotesMockup.jsx / .css
-    │   └── PomodoroMockup.jsx / .css
-    └── sections/
-        ├── Hero.jsx / .css
-        ├── Stats.jsx / .css
-        ├── Features.jsx / .css
-        ├── Showcase.jsx / .css
-        └── Download.jsx / .css
-```
-
----
-
-## Styling Conventions
-
-- **Midnight Visual Formula:** The site uses a specific color hierarchy: Void/Midnight (`#05070B` to `#0C111A`) for environments, Starlight (White) for text/hierarchy, Moonlight (`#9AAFD3`) for primary atmospheric glows, and Night-Violet (`#8D8AB6`) for secondary depth.
-- **Component Isolation:** Each component owns its own `.css` file imported directly into its `.jsx` — no cross-component style imports.
-- **Motion:** Hover transforms use `translateY(-1px)` or `translateY(-2px)` maximum — never jarring.
-- **Opacity Layers:** Accents are applied at `0.07—0.12` opacity for ambient glows (e.g., `moonlight-glow`), `0.3` for borders, full strength for icons.
-- **Border-radius:** `6px` for cards/buttons, `8—12px` for panels, `12px` for mockup frames.
-- **Responsive Breakpoints:** `960px` (tablet) and `600px` / `480px` (mobile).
+- Local development clones default safely to `http://localhost:5000` unless overridden in `.env`.
+- Production deployments on Vercel read `VITE_API_URL` from Vercel Environment Variables.
 
 ---
 
