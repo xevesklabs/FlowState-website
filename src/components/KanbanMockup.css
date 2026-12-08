@@ -1,5 +1,7 @@
 .kanban-mockup {
   width: 100%;
+  flex: 1;
+  height: 100%;
   background: var(--bg-dark);
   border-radius: 10px;
   overflow: hidden;

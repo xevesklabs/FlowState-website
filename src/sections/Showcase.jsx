@@ -15,7 +15,9 @@ const tabs = [
 
 export default function Showcase() {
   const [active, setActive] = useState('dashboard');
+  const [dashTab, setDashTab] = useState('Dashboard');
   const activeTab = tabs.find((t) => t.id === active);
+  const windowTitle = active === 'dashboard' ? dashTab : activeTab.label;
 
   return (
     <section className="showcase" id="showcase" aria-label="App showcase">
@@ -42,7 +44,10 @@ export default function Showcase() {
               aria-selected={active === id}
               aria-controls={`panel-${id}`}
               className={`showcase__tab ${active === id ? 'showcase__tab--active' : ''}`}
-              onClick={() => setActive(id)}
+              onClick={() => {
+                setActive(id);
+                if (id === 'dashboard') setDashTab('Dashboard');
+              }}
             >
               <Icon size={14} strokeWidth={1.5} />
               {label}
@@ -60,7 +65,7 @@ export default function Showcase() {
               <span className="chrome-dot chrome-dot--green" />
             </div>
             <span className="showcase__chrome-title font-mono">
-              FlowState — {activeTab.label}
+              FlowState — {windowTitle}
             </span>
             <div className="showcase__chrome-spacer" />
           </div>
@@ -75,7 +80,13 @@ export default function Showcase() {
                 className={`showcase__screen ${active === id ? 'showcase__screen--active' : ''}`}
                 aria-hidden={active !== id}
               >
-                <Component />
+                {id === 'dashboard' ? (
+                  <Component activeTab={dashTab} onTabChange={setDashTab} />
+                ) : id === 'tasks' ? (
+                  <Component hideChrome />
+                ) : (
+                  <Component />
+                )}
               </div>
             ))}
           </div>

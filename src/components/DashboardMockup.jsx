@@ -94,20 +94,19 @@ export function DashboardMockup({ activeTab = 'Dashboard', onTabChange }) {
     }
   };
 
-  let content;
+  let subContent = null;
   switch (currentTab) {
     case 'Tasks':
-      content = <div style={{ flex: 1, overflow: 'hidden' }}><KanbanMockup hideChrome /></div>;
+      subContent = <KanbanMockup hideChrome />;
       break;
     case 'Pomodoro':
-      content = <div style={{ flex: 1, overflow: 'hidden', display: 'flex' }}><PomodoroMockup /></div>;
+      subContent = <PomodoroMockup />;
       break;
     case 'Notes':
-      content = <div style={{ flex: 1, overflow: 'hidden', display: 'flex' }}><NotesMockup /></div>;
+      subContent = <NotesMockup />;
       break;
     case 'Dashboard':
     default:
-      content = <DashboardMain />;
       break;
   }
 
@@ -129,7 +128,19 @@ export function DashboardMockup({ activeTab = 'Dashboard', onTabChange }) {
           </div>
         ))}
       </div>
-      {content}
+      <div className="dash-content-pane">
+        <div
+          className={`dash-content-layer ${currentTab !== 'Dashboard' ? 'dash-content-layer--hidden' : ''}`}
+          aria-hidden={currentTab !== 'Dashboard'}
+        >
+          <DashboardMain />
+        </div>
+        {subContent && (
+          <div className="dash-content-layer">
+            {subContent}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 .dash-mockup {
   display: flex;
-  height: auto;
+  flex: 1;
+  width: 100%;
+  height: 100%;
   background: var(--bg-dark);
   overflow: hidden;
 }
@@ -57,6 +59,25 @@
 }
 
 /* Main */
+.dash-content-pane {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.dash-content-layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-content-layer--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .dash-main {
   flex: 1;
   padding: 1.25rem 1.25rem;
