@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { KanbanMockup } from './KanbanMockup.jsx';
 import { NotesMockup } from './NotesMockup.jsx';
-import { PomodoroMockup } from './PomodoroMockup.jsx';
+import { FocusMockup } from './FocusMockup.jsx';
 import './DashboardMockup.css';
 
 // CSS-drawn replica of the FlowState Dashboard screen
@@ -80,7 +80,7 @@ function DashboardMain() {
 }
 
 export function DashboardMockup({ activeTab = 'Dashboard', onTabChange }) {
-  const tabs = ['Dashboard', 'Tasks', 'Pomodoro', 'Notes'];
+  const tabs = ['Dashboard', 'Tasks', 'Focus', 'Notes'];
 
   // Internal state fallback for testing or standalone usage
   const [internalTab, setInternalTab] = useState(activeTab);
@@ -99,8 +99,8 @@ export function DashboardMockup({ activeTab = 'Dashboard', onTabChange }) {
     case 'Tasks':
       subContent = <KanbanMockup hideChrome />;
       break;
-    case 'Pomodoro':
-      subContent = <PomodoroMockup />;
+    case 'Focus':
+      subContent = <FocusMockup />;
       break;
     case 'Notes':
       subContent = <NotesMockup />;

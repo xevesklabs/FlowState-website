@@ -3,14 +3,14 @@ import { LayoutDashboard, CheckSquare, FileText, Timer } from 'lucide-react';
 import { DashboardMockup } from '../components/DashboardMockup.jsx';
 import { KanbanMockup } from '../components/KanbanMockup.jsx';
 import { NotesMockup } from '../components/NotesMockup.jsx';
-import { PomodoroMockup } from '../components/PomodoroMockup.jsx';
+import { FocusMockup } from '../components/FocusMockup.jsx';
 import './Showcase.css';
 
 const tabs = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, Component: DashboardMockup },
   { id: 'tasks',     label: 'Tasks',     icon: CheckSquare,     Component: KanbanMockup },
   { id: 'notes',     label: 'Notes',     icon: FileText,        Component: NotesMockup },
-  { id: 'pomodoro',  label: 'Pomodoro',  icon: Timer,           Component: PomodoroMockup },
+  { id: 'focus',     label: 'Focus',     icon: Timer,           Component: FocusMockup },
 ];
 
 export default function Showcase() {

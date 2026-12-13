@@ -23,9 +23,9 @@ const features = [
   },
   {
     icon: Timer,
-    label: 'Pomodoro',
+    label: 'Focus',
     title: 'Deep work, engineered.',
-    desc: '25-minute focus intervals with short and long breaks. Drift-proof countdown.',
+    desc: 'Custom focus intervals with short and long breaks. Drift-proof countdown.',
     accent: 'primary',
     size: 'normal',
   },
