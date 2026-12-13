@@ -9,9 +9,9 @@ The official marketing site for **FlowState** — an offline-first, local-first 
 
 ## What is FlowState?
 
-FlowState is a zero-latency desktop productivity app. All your tasks, habits, notes, and Pomodoro sessions live entirely on your device using IndexedDB. No cloud. No subscriptions. No privacy trade-offs.
+FlowState is a zero-latency desktop productivity app. All your tasks, habits, notes, and Focus sessions live entirely on your device using SQLite. No cloud. No subscriptions. No privacy trade-offs.
 
-This repository is the **marketing website** — a React + Vite single-page app styled in the Starlight monochrome aesthetic that showcases the product and links to the Windows installer via `flowstate-api`.
+This repository is the **marketing website** — a React + Vite single-page app styled in the Starlight monochrome aesthetic that showcases pure-CSS visual replicas of the desktop screens and links to installer downloads via `flowstate-api`. *(Interactive mockups are visual website showcases and do not execute live desktop database operations.)*
 
 ---
 
@@ -63,7 +63,7 @@ flowstate-website/
     │   ├── DashboardMockup.jsx / .css# Interactive multi-tab Dashboard screen replica
     │   ├── KanbanMockup.jsx / .css   # CSS Kanban board replica (supports hideChrome)
     │   ├── NotesMockup.jsx / .css    # CSS Notes screen replica
-    │   └── PomodoroMockup.jsx / .css # CSS Pomodoro timer replica
+    │   └── FocusMockup.jsx / .css    # CSS Focus timer replica
     └── sections/
         ├── Hero.jsx / .css           # Above-the-fold hero with interactive DashboardMockup
         ├── Stats.jsx / .css          # 4-item horizontal trust bar
@@ -125,7 +125,7 @@ npm run preview   # Preview the production build locally
 | **Stats** | 4-item trust bar: Offline · Zero Latency · Private · Free |
 | **Features** | Asymmetric bento grid showcasing all 6 app modules |
 | **Philosophy** | Local-first manifesto explaining zero-cloud on-device data flow |
-| **Showcase** | Tab switcher (Dashboard / Tasks / Notes / Pomodoro) with interactive sidebar & locked Dashboard height |
+| **Showcase** | Tab switcher (Dashboard / Tasks / Notes / Focus) with interactive sidebar & locked Dashboard height |
 | **Download** | `FLOWSTATE.EXE` card, live download count, and OS availability list |
 | **Footer** | Brand wordmark, tagline, and quick navigation links |
 

@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **Focus Product Alignment:** Renamed `PomodoroMockup.jsx` / `PomodoroMockup.css` to `FocusMockup.jsx` / `FocusMockup.css` and aligned active copy in `DashboardMockup.jsx`, `Features.jsx`, `Showcase.jsx`, `README.md`, and `docs/architecture.md` with FlowState's **Focus** and local **SQLite** terminology.
+
+---
+
 ## [1.1.0] - Starlight Overhaul & Interactive Showcase
 
 ### Added

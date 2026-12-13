@@ -46,16 +46,18 @@ App.jsx
 
 ---
 
-## CSS Mockup Components
+> Note: On-screen mockup components (`DashboardMockup`, `KanbanMockup`, `NotesMockup`, `FocusMockup`) are **visual CSS replicas** built for marketing preview on the web and do not connect to SQLite or Tauri IPC commands.
 
-Pure-CSS replicas of the FlowState desktop screens, used in both `Hero` and `Showcase`:
+---
+
+## Pure-CSS Mockup Components
 
 | Component | Renders | Key Details |
 |---|---|---|
-| `DashboardMockup` | Interactive app shell | Sidebar nav (`Dashboard`, `Tasks`, `Pomodoro`, `Notes`), 30-day monochrome heatmap, urgent tasks with `OVR` badges, habit checklist, and CSS Grid `.dash-content-pane` layering that locks the window to Dashboard height across all sidebar tabs |
+| `DashboardMockup` | Interactive app shell | Sidebar nav (`Dashboard`, `Tasks`, `Focus`, `Notes`), 30-day monochrome heatmap, urgent tasks with `OVR` badges, habit checklist, and CSS Grid `.dash-content-pane` layering that locks the window to Dashboard height across all sidebar tabs |
 | `KanbanMockup` | 3-column Kanban board | Task columns (`TO DO`, `IN PROGRESS`, `DONE`), priority/deadline badges, and `hideChrome` prop when embedded inside `Hero` or `Showcase` |
 | `NotesMockup` | Split-pane notes | Sidebar list with `PIN` badge, rich-text editor, blinking cursor |
-| `PomodoroMockup` | Pomodoro timer | SVG circular progress ring (72%), mode tabs, controls, daily stats row |
+| `FocusMockup` | Focus timer | SVG circular progress ring (72%), mode tabs, controls, daily stats row |
 
 ---
 
@@ -153,5 +155,10 @@ export const endpoints = {
 | Build command | `vite build` (via `npm run build`) |
 | Output directory | `dist/` |
 | Env var | `VITE_API_URL` → deployed `flowstate-api` URL |
+
+## Current Known Limitations
+
+* **Testing & Linting:** `package.json` defines `dev`, `build`, and `preview`; automated DOM tests, ESLint, and Lighthouse CI checks are not configured in this repository yet.
+* **Mockup Mobile Responsiveness (`WEB-05`):** Pure-CSS mockup components currently target desktop widths cleanly and have not yet undergone a mobile-width (`375px`) breakpoint adaptation pass.
 
 *Rule: Never commit `.env`. Always use `.env.example` as the committed template.*
