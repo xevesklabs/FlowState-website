@@ -1,7 +1,11 @@
 // API configuration
 // Set VITE_API_URL in .env (local) or Vercel env vars (production).
 
-export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+export const API_BASE =
+  (import.meta.env.VITE_API_URL || '').trim() ||
+  (import.meta.env.PROD
+    ? 'https://flowstate-api-x8bf.onrender.com'
+    : 'http://localhost:5000');
 
 export const endpoints = {
   downloadWindows: `${API_BASE}/api/downloads/windows`,

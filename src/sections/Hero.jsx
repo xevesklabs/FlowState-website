@@ -53,13 +53,13 @@ export default function Hero() {
               <span className="cta-text">Download FlowState</span>
             </a>
             <a
-              href="https://github.com/xevesklabs/FlowState"
+              href="https://github.com/xevesklabs/FlowState-Releases"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost"
-              aria-label="View source on GitHub"
+              aria-label="View releases on GitHub"
             >
-              <span className="cta-text">View on GitHub</span>
+              <span className="cta-text">GitHub Releases</span>
               <ExternalLink size={14} strokeWidth={1.5} className="cta-icon-secondary" />
             </a>
           </div>

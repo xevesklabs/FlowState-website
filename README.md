@@ -3,7 +3,7 @@
 The official marketing site for **FlowState** — an offline-first, local-first productivity suite for developers.
 
 **Live:** [flowstate.xevesk.com](https://flowstate.xevesk.com)  
-**Desktop App:** [github.com/xevesklabs/FlowState](https://github.com/xevesklabs/FlowState)
+**Releases:** [github.com/xevesklabs/FlowState-Releases](https://github.com/xevesklabs/FlowState-Releases)
 
 ---
 

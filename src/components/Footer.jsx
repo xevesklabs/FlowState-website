@@ -5,7 +5,7 @@ const navLinks = [
   { label: 'Features', href: '#features' },
   { label: 'Showcase', href: '#showcase' },
   { label: 'Download', href: '#download' },
-  { label: 'GitHub', href: 'https://github.com/xevesklabs/FlowState', external: true },
+  { label: 'GitHub Releases', href: 'https://github.com/xevesklabs/FlowState-Releases', external: true },
 ];
 
 export default function Footer() {

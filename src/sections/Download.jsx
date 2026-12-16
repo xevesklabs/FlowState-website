@@ -81,13 +81,13 @@ export default function Download() {
                 </p>
               )}
               
-              <a 
-                href="https://github.com/xevesklabs/FlowState" 
-                target="_blank" 
+              <a
+                href="https://github.com/xevesklabs/FlowState-Releases"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="download__source-link"
               >
-                GitHub source
+                GitHub releases
               </a>
             </div>
           </div>
