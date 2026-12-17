@@ -12,6 +12,7 @@ import RoadmapPage from './pages/RoadmapPage.jsx';
 import FeedbackPage from './pages/FeedbackPage.jsx';
 import Starfield from './components/Starfield.jsx';
 import { useLocationState } from './lib/router.js';
+import { websiteAnalytics } from './lib/analytics.js';
 
 function useScrollReveal(routeKey) {
   useEffect(() => {
@@ -75,6 +76,10 @@ function CursorAtmosphere() {
 export default function App() {
   const { pathname, hash } = useLocationState();
   useScrollReveal(pathname);
+
+  useEffect(() => {
+    websiteAnalytics.trackPageView(pathname);
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname === '/' && hash) {

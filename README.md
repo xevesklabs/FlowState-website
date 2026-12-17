@@ -56,9 +56,12 @@ flowstate-website/
     ├── data/
     │   └── docsContent.js            # Public v1.0.0 documentation topics
     ├── lib/
+    │   ├── analytics.js              # Privacy-conscious cookieless website analytics
     │   ├── api.js                    # API base URL + endpoint map
     │   ├── release.js                # Canonical v1.0.0 download, release, and issue URLs
     │   └── router.js                 # Lightweight History API SPA router helpers
+    ├── tests/
+    │   └── analytics.test.js         # Unit tests for analytics opt-out, DNT/GPC, and routing
     ├── hooks/
     │   └── useDownloadCount.js       # Live download count from flowstate-api
     ├── pages/
@@ -173,6 +176,12 @@ The API increments the MongoDB download counter, then redirects the user to the 
 The live download count widget calls `GET /api/stats` to aggregate total downloads. It silently hides itself if the API is unreachable, ensuring the marketing site degrades gracefully.
 
 User productivity data (tasks, habits, notes, focus sessions) stays locally on the user's device inside the desktop app. The desktop app sends optional anonymous launch pings (`app_open`) when telemetry is enabled in Settings, which can be toggled off at any time.
+
+On this website (`flowstate.xevesk.com`), `src/lib/analytics.js` sends optional cookieless events to `POST /api/telemetry/ping` using an ephemeral per-tab `sessionStorage` ID (`web-<uuid>`), `appVersion: "website-1.0.0"`, `platform: "web"`, and allowlisted events:
+- `web_page_view:<route>` (normalized route path without query strings or hashes, deduplicated per route)
+- `web_showcase_tab:<tab>` (`dashboard`, `tasks`, `notes`, `habits`, or `focus` when clicked in Showcase)
+
+Website analytics uses no cookies, ignores typed text inside the interactive demo, respects Do Not Track (`DNT`) and Global Privacy Control (`GPC`), and offers a persistent opt-out toggle in the Footer.
 
 ---
 

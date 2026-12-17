@@ -49,6 +49,28 @@
   color: var(--text-primary);
 }
 
+.footer__privacy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.footer__privacy-toggle,
+.footer__privacy-link {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__privacy-toggle:hover,
+.footer__privacy-link:hover {
+  color: var(--star-white);
+}
+
 @media (max-width: 600px) {
   .footer__inner {
     flex-direction: column;

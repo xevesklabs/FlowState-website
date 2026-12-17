@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { navigate } from '../lib/router.js';
 import { RELEASE_TAG_URL } from '../lib/release.js';
+import { websiteAnalytics } from '../lib/analytics.js';
 import './Footer.css';
 
 const navLinks = [
@@ -12,6 +14,15 @@ const navLinks = [
 ];
 
 export default function Footer() {
+  const [optedOut, setOptedOut] = useState(() => websiteAnalytics.isOptedOut());
+  const browserSignalBlocked = websiteAnalytics.isBlockedByBrowserSignal();
+
+  const handleToggleOptOut = () => {
+    const next = !optedOut;
+    websiteAnalytics.setOptOut(next);
+    setOptedOut(next);
+  };
+
   return (
     <footer className="footer">
       <div className="container footer__inner">
@@ -27,6 +38,30 @@ export default function Footer() {
             Local-first Windows productivity.<br />
             SQLite storage on your device, with user-controlled telemetry opt-out.
           </p>
+          <div className="footer__privacy font-mono">
+            {browserSignalBlocked ? (
+              <span>Website analytics: Paused (DNT / GPC active)</span>
+            ) : (
+              <button
+                type="button"
+                className="footer__privacy-toggle"
+                onClick={handleToggleOptOut}
+                aria-pressed={optedOut}
+              >
+                {optedOut
+                  ? 'Website analytics: Off (Re-enable)'
+                  : 'Website analytics: Session-only (Opt out)'}
+              </button>
+            )}
+            <span aria-hidden="true">·</span>
+            <a
+              href="/docs/privacy-and-backups"
+              className="footer__privacy-link"
+              onClick={(e) => navigate('/docs/privacy-and-backups', e)}
+            >
+              Privacy details
+            </a>
+          </div>
         </div>
 
         <nav className="footer__nav font-mono" aria-label="Footer navigation">

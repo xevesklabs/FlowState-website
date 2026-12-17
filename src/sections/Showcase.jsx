@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { LayoutDashboard, CheckSquare, FileText, Activity, Timer } from 'lucide-react';
 import { FlowStateWindow } from '../components/showcase/FlowStateWindow.jsx';
+import { websiteAnalytics } from '../lib/analytics.js';
 import './Showcase.css';
 
 const tabs = [
@@ -40,16 +41,21 @@ export default function Showcase() {
   const [active, setActive] = useState('dashboard');
   const activeTab = tabs.find((t) => t.id === active) || tabs[0];
 
+  const selectTab = (nextId) => {
+    setActive(nextId);
+    websiteAnalytics.trackShowcaseTab(nextId);
+  };
+
   const handleTabKeyDown = (e, idx) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
       const next = tabs[(idx + 1) % tabs.length];
-      setActive(next.id);
+      selectTab(next.id);
       document.getElementById(`tab-${next.id}`)?.focus();
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
       const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
-      setActive(prev.id);
+      selectTab(prev.id);
       document.getElementById(`tab-${prev.id}`)?.focus();
     }
   };
@@ -78,7 +84,7 @@ export default function Showcase() {
               aria-selected={active === id}
               aria-controls={`panel-${active}`}
               className={`showcase__tab ${active === id ? 'showcase__tab--active' : ''}`}
-              onClick={() => setActive(id)}
+              onClick={() => selectTab(id)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
             >
               <Icon size={14} strokeWidth={1.5} aria-hidden="true" />

@@ -106,7 +106,8 @@ All design tokens are CSS custom properties in `src/index.css`:
 - No global state library; all state uses local React `useState` / `useEffect`.
 - **`App.jsx`:** Syncs History API pathname state (`src/lib/router.js`) and re-runs `useScrollReveal(pathname)` so `.reveal` blocks on subpages animate into view cleanly on route navigation.
 - **`Hero.jsx` & `Showcase.jsx`:** Each embeds `<FlowStateWindow />` powered by `useDemoWorkspace()`, keeping Dashboard Urgency Triage, Daily Launchpad, Tasks Kanban, Habits checklists, Markdown Notes, and the Focus timer synchronized in local component state with one-click demo reset and desktop/mobile responsiveness.
-- **`useDownloadCount`:** The sole network hook (`GET /api/stats`), failing silently when the API is unavailable.
+- **Website Analytics (`src/lib/analytics.js`):** Fires non-blocking cookieless telemetry pings (`POST /api/telemetry/ping`) using an ephemeral per-tab `sessionStorage` ID, `appVersion: "website-1.0.0"`, `platform: "web"`, and strict allowlisted events (`web_page_view:<route>`, `web_showcase_tab:<tab>`). Honors browser `doNotTrack` / `globalPrivacyControl` signals and `localStorage` opt-out (`Footer.jsx`), stripping query params and hashes and swallowing network failures silently.
+- **`useDownloadCount`:** Reads `GET /api/stats` and fails silently when the API is unavailable.
 
 ---
 
@@ -148,7 +149,7 @@ export const endpoints = {
 
 ## Current Known Limitations
 
-* **Testing & Linting:** Automated DOM unit/integration tests and ESLint are tracked as upcoming website milestones.
+* **Testing & Linting:** `npm test` runs Node (`node --test`) unit tests in `tests/`; ESLint and broader component coverage are tracked as upcoming website milestones.
 * **Demo Persistence:** Interactive window edits live in browser memory (`useDemoWorkspace`) and reset when reloaded or when clicking `Reset` in the demo Breath Bar.
 
 *Rule: Never commit `.env`. Always use `.env.example` as the committed template.*
