@@ -48,10 +48,15 @@ flowstate-website/
 │   ├── icons.svg
 │   ├── robots.txt
 │   └── sitemap.xml
+├── scripts/
+│   └── lint.mjs                      # JSON/JS/JSX syntax, asset & public-disclosure check
+├── tests/
+│   ├── analytics.test.js             # Unit tests for analytics opt-out, DNT/GPC, click coalescing
+│   └── websiteRegression.test.js     # Release URL, demo state, sitemap & SSR regression suite
 ├── vercel.json                       # SPA fallback rewrite for subpage routes
 └── src/
     ├── main.jsx                      # React root
-    ├── App.jsx                       # Route shell, Starfield, cursor atmosphere, scroll-reveal
+    ├── App.jsx                       # Route shell, lazy subpages, skip link, scroll-reveal
     ├── index.css                     # Starlight design tokens + global styles
     ├── data/
     │   └── docsContent.js            # Public v1.0.0 documentation topics
@@ -60,8 +65,6 @@ flowstate-website/
     │   ├── api.js                    # API base URL + endpoint map
     │   ├── release.js                # Canonical v1.0.0 download, release, and issue URLs
     │   └── router.js                 # Lightweight History API SPA router helpers
-    ├── tests/
-    │   └── analytics.test.js         # Unit tests for analytics opt-out, DNT/GPC, and routing
     ├── hooks/
     │   └── useDownloadCount.js       # Live download count from flowstate-api
     ├── pages/
@@ -112,11 +115,11 @@ npm run dev
 # → http://localhost:5173
 ```
 
-**4. Production build:**
+**4. Verification, lint & production build:**
 ```bash
-npm run build
-# Output: dist/ — ~224kB JS (~70kB gzipped), ~30kB CSS (~6.4kB gzipped)
-
+npm run lint      # Checks JSON, JS/JSX syntax, public assets & privacy/disclosure rules
+npm test          # Runs Node unit & React SSR regression suite
+npm run build     # Builds production bundle into dist/
 npm run preview   # Preview the production build locally
 ```
 

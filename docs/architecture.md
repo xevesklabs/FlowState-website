@@ -151,7 +151,7 @@ export const endpoints = {
 
 ## Current Known Limitations
 
-* **Testing & Linting:** `npm test` runs Node (`node --test`) unit tests in `tests/`; ESLint and broader component coverage are tracked as upcoming website milestones.
+* **Testing & Linting:** `npm test` runs Node (`node --test`) unit and SSR regression tests (`tests/analytics.test.js`, `tests/websiteRegression.test.js`), and `npm run lint` runs syntax, JSON, asset, and public-disclosure policy checks (`scripts/lint.mjs`). Full interactive pointer checks on desktop and mobile rely on browser verification alongside SSR assertions.
 * **Demo Persistence:** Interactive window edits live in browser memory (`useDemoWorkspace`) and reset when reloaded or when clicking `Reset` in the demo Breath Bar.
 
 *Rule: Never commit `.env`. Always use `.env.example` as the committed template.*
