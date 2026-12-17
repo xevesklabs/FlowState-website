@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { endpoints } from '../lib/api.js';
 import { navigate, useLocationState } from '../lib/router.js';
+import { websiteAnalytics } from '../lib/analytics.js';
 import './Navbar.css';
 
 const navLinks = [
@@ -67,6 +68,7 @@ export default function Navbar() {
         <a
           href={endpoints.downloadWindows}
           className="btn btn-primary navbar__cta"
+          onClick={() => websiteAnalytics.handleInstallerLinkClick('exe', 'navbar')}
           aria-label="Download FlowState v1.0.0 for Windows"
         >
           ✦ Download v1.0
@@ -107,6 +109,10 @@ export default function Navbar() {
             href={endpoints.downloadWindows}
             className="btn btn-primary"
             style={{ marginTop: '1rem', justifyContent: 'center' }}
+            onClick={() => {
+              websiteAnalytics.handleInstallerLinkClick('exe', 'navbar_mobile');
+              setMenuOpen(false);
+            }}
           >
             ✦ Download for Windows
           </a>

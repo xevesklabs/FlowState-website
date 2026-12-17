@@ -143,7 +143,7 @@ export const DOC_TOPICS = [
         heading: 'Telemetry Disclosure & One-Click Opt-Out',
         paragraphs: [
           'Desktop App: By default, FlowState may send one anonymous startup diagnostic ping (`app_open`) containing only a randomly generated local client ID, application version, OS platform string, and the `app_open` event label — never personal files, productivity records, or workspace contents. You can turn this off anytime under Settings → Privacy & Telemetry (which deletes the local client ID and prevents launch pings).',
-          'Website Analytics: flowstate.xevesk.com uses privacy-conscious, cookieless session analytics (`web_page_view:<route>` and `web_showcase_tab:<tab>`) sent with an ephemeral per-tab session ID (`sessionStorage`), coarse platform label (`web`), and website version (`website-1.0.0`). It honors Do Not Track (`DNT`) and Global Privacy Control (`GPC`) browser signals automatically, ignores typed demo inputs and URL query parameters, and can be toggled off anytime from the website footer.',
+          'Website Analytics: flowstate.xevesk.com uses privacy-conscious, cookieless session analytics (`web_page_view:<route>`, `web_showcase_tab:<tab>`, and `web_installer_click:<format>:<placement>` when an `.exe` or `.msi` installer link is clicked) sent with an ephemeral per-tab session ID (`sessionStorage`), coarse platform label (`web`), and website version (`website-1.0.0`). Click events measure link clicks only and never block downloads if analytics is disabled or blocked. The site honors Do Not Track (`DNT`) and Global Privacy Control (`GPC`) browser signals automatically, ignores typed demo inputs and URL query parameters, and can be toggled off anytime from the website footer.',
         ],
       },
       {

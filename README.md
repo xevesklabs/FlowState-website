@@ -180,6 +180,7 @@ User productivity data (tasks, habits, notes, focus sessions) stays locally on t
 On this website (`flowstate.xevesk.com`), `src/lib/analytics.js` sends optional cookieless events to `POST /api/telemetry/ping` using an ephemeral per-tab `sessionStorage` ID (`web-<uuid>`), `appVersion: "website-1.0.0"`, `platform: "web"`, and allowlisted events:
 - `web_page_view:<route>` (normalized route path without query strings or hashes, deduplicated per route)
 - `web_showcase_tab:<tab>` (`dashboard`, `tasks`, `notes`, `habits`, or `focus` when clicked in Showcase)
+- `web_installer_click:<format>:<placement>` (`exe` or `msi` across `hero`, `navbar`, `navbar_mobile`, `download`, or `docs`, recording explicit installer link clicks via `sendBeacon` / `keepalive` fetch with 1-second duplicate-click coalescing so one click emits one event and download navigation still works if analytics is blocked)
 
 Website analytics uses no cookies, ignores typed text inside the interactive demo, respects Do Not Track (`DNT`) and Global Privacy Control (`GPC`), and offers a persistent opt-out toggle in the Footer.
 

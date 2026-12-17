@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { BookOpen } from 'lucide-react';
 import { endpoints } from '../lib/api.js';
 import { navigate } from '../lib/router.js';
+import { websiteAnalytics } from '../lib/analytics.js';
 import { FlowStateWindow } from '../components/showcase/FlowStateWindow.jsx';
 import './Hero.css';
 
@@ -57,6 +58,7 @@ export default function Hero() {
             <a
               href={endpoints.downloadWindows}
               className="btn btn-primary hero__cta-download"
+              onClick={() => websiteAnalytics.handleInstallerLinkClick('exe', 'hero')}
               aria-label="Download FlowState v1.0.0 for Windows"
             >
               <span className="cta-icon">✦</span>

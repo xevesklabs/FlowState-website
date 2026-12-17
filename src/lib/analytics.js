@@ -29,6 +29,14 @@ const ALLOWED_SHOWCASE_TABS = new Set([
 ]);
 
 const ALLOWED_INSTALLER_FORMATS = new Set(['exe', 'msi']);
+const ALLOWED_INSTALLER_PLACEMENTS = new Set([
+  'hero',
+  'navbar',
+  'navbar_mobile',
+  'download',
+  'docs',
+]);
+const DEFAULT_CLICK_COALESCE_MS = 1000;
 
 function generateSessionId(cryptoObj) {
   if (cryptoObj && typeof cryptoObj.randomUUID === 'function') {
@@ -70,9 +78,13 @@ export function createWebsiteAnalytics({
   getLocalStorage = () => (typeof window !== 'undefined' ? window.localStorage : null),
   getSessionStorage = () => (typeof window !== 'undefined' ? window.sessionStorage : null),
   getCrypto = () => (typeof globalThis !== 'undefined' ? globalThis.crypto : null),
+  getNow = () => Date.now(),
+  clickCoalesceMs = DEFAULT_CLICK_COALESCE_MS,
   fetchImpl = (url, opts) => (typeof fetch === 'function' ? fetch(url, opts) : Promise.resolve()),
 } = {}) {
   let lastPageRoute = null;
+  let lastInstallerClickKey = null;
+  let lastInstallerClickAt = -Infinity;
 
   function isEnabled() {
     if (hasPrivacySignalBlocking(getNavigator())) return false;
@@ -163,10 +175,34 @@ export function createWebsiteAnalytics({
     return sendEvent(`web_showcase_tab:${normalized}`);
   }
 
-  async function trackInstallerClick(format) {
-    const normalized = String(format || '').trim().toLowerCase();
-    if (!ALLOWED_INSTALLER_FORMATS.has(normalized)) return false;
-    return sendEvent(`web_installer_click:${normalized}`, { preferBeacon: true });
+  async function trackInstallerClick(format, placement = 'download') {
+    const normalizedFormat = String(format || '').trim().toLowerCase();
+    if (!ALLOWED_INSTALLER_FORMATS.has(normalizedFormat)) return false;
+
+    const rawPlacement = String(placement || 'download').trim().toLowerCase();
+    const normalizedPlacement = ALLOWED_INSTALLER_PLACEMENTS.has(rawPlacement)
+      ? rawPlacement
+      : 'download';
+
+    const eventKey = `${normalizedFormat}:${normalizedPlacement}`;
+    const now = getNow();
+    if (lastInstallerClickKey === eventKey && now - lastInstallerClickAt < clickCoalesceMs) {
+      return false;
+    }
+    lastInstallerClickKey = eventKey;
+    lastInstallerClickAt = now;
+
+    return sendEvent(`web_installer_click:${normalizedFormat}:${normalizedPlacement}`, {
+      preferBeacon: true,
+    });
+  }
+
+  function handleInstallerLinkClick(format, placement = 'download') {
+    try {
+      void trackInstallerClick(format, placement).catch(() => false);
+    } catch {
+      // Never block native anchor download navigation
+    }
   }
 
   return {
@@ -178,6 +214,7 @@ export function createWebsiteAnalytics({
     trackPageView,
     trackShowcaseTab,
     trackInstallerClick,
+    handleInstallerLinkClick,
   };
 }
 

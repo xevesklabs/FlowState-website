@@ -117,3 +117,68 @@ test('trackShowcaseTab validates allowed tabs and swallows network failures', as
   assert.equal(await analytics.trackShowcaseTab('focus'), false);
   assert.deepEqual(events, ['web_showcase_tab:focus']);
 });
+
+test('trackInstallerClick emits one click event per click and coalesces rapid duplicates', async () => {
+  const beaconPayloads = [];
+  let fetchCalls = 0;
+  let now = 1000;
+
+  const analytics = createWebsiteAnalytics({
+    getNavigator: () => ({
+      sendBeacon: (_url, blob) => {
+        beaconPayloads.push(blob);
+        return true;
+      },
+    }),
+    getLocalStorage: () => makeMemoryStorage(),
+    getSessionStorage: () => makeMemoryStorage({ [SESSION_ID_KEY]: 'web-click-test' }),
+    getNow: () => now,
+    clickCoalesceMs: 1000,
+    fetchImpl: async () => {
+      fetchCalls += 1;
+    },
+  });
+
+  // One click sends exactly one beacon event (and does not duplicate via fetch)
+  assert.equal(await analytics.trackInstallerClick('exe', 'download'), true);
+  assert.equal(beaconPayloads.length, 1);
+  assert.equal(fetchCalls, 0);
+  const sent = JSON.parse(await beaconPayloads[0].text());
+  assert.deepEqual(sent, {
+    clientId: 'web-click-test',
+    appVersion: WEBSITE_ANALYTICS_VERSION,
+    platform: 'web',
+    event: 'web_installer_click:exe:download',
+  });
+
+  // Accidental double-click within 1000ms coalesces to zero additional events
+  now = 1400;
+  assert.equal(await analytics.trackInstallerClick('exe', 'download'), false);
+  assert.equal(beaconPayloads.length, 1);
+
+  // Separate installer format (.msi) fires its own click event accurately
+  assert.equal(await analytics.trackInstallerClick('msi', 'download'), true);
+  assert.equal(beaconPayloads.length, 2);
+  const msiSent = JSON.parse(await beaconPayloads[1].text());
+  assert.equal(msiSent.event, 'web_installer_click:msi:download');
+});
+
+test('handleInstallerLinkClick never blocks navigation even when beacon and fetch fail', () => {
+  const analytics = createWebsiteAnalytics({
+    getNavigator: () => ({
+      sendBeacon: () => {
+        throw new Error('Blocked by extension');
+      },
+    }),
+    getLocalStorage: () => makeMemoryStorage(),
+    getSessionStorage: () => makeMemoryStorage(),
+    fetchImpl: () => {
+      throw new Error('Blocked synchronously');
+    },
+  });
+
+  assert.doesNotThrow(() => {
+    analytics.handleInstallerLinkClick('exe', 'hero');
+    analytics.handleInstallerLinkClick('msi', 'docs');
+  });
+});

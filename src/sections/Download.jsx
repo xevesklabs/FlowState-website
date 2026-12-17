@@ -4,6 +4,7 @@ import { endpoints } from '../lib/api.js';
 import { MSI_DOWNLOAD_URL, RELEASE_TAG_URL, RELEASE_VERSION } from '../lib/release.js';
 import { navigate } from '../lib/router.js';
 import { useDownloadCount } from '../hooks/useDownloadCount.js';
+import { websiteAnalytics } from '../lib/analytics.js';
 import './Download.css';
 
 const resourceCards = [
@@ -68,6 +69,7 @@ export default function Download() {
               <a
                 href={endpoints.downloadWindows}
                 className="btn btn-primary download__cta"
+                onClick={() => websiteAnalytics.handleInstallerLinkClick('exe', 'download')}
                 onMouseEnter={() => setHover(true)}
                 onMouseLeave={() => setHover(false)}
                 aria-label={`Download FlowState v${RELEASE_VERSION} Windows installer`}
@@ -79,7 +81,11 @@ export default function Download() {
               </a>
 
               <div className="download__alt-links font-mono">
-                <a href={MSI_DOWNLOAD_URL} className="download__alt-link">
+                <a
+                  href={MSI_DOWNLOAD_URL}
+                  className="download__alt-link"
+                  onClick={() => websiteAnalytics.handleInstallerLinkClick('msi', 'download')}
+                >
                   Download .msi
                 </a>
                 <span aria-hidden="true">·</span>

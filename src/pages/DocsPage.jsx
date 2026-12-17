@@ -2,26 +2,36 @@ import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { DOC_TOPICS, getDocTopic } from '../data/docsContent.js';
 import { navigate } from '../lib/router.js';
+import { websiteAnalytics } from '../lib/analytics.js';
 import './Subpages.css';
 
 function renderInlineText(text) {
   const urlRe = /(https:\/\/[^\s)]+)/g;
   const parts = text.split(urlRe);
-  return parts.map((part, idx) =>
-    part.startsWith('https://') ? (
+  return parts.map((part, idx) => {
+    if (!part.startsWith('https://')) return part;
+    const installerFormat = part.endsWith('.msi')
+      ? 'msi'
+      : part.endsWith('.exe')
+        ? 'exe'
+        : null;
+    return (
       <a
         key={idx}
         href={part}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={
+          installerFormat
+            ? () => websiteAnalytics.handleInstallerLinkClick(installerFormat, 'docs')
+            : undefined
+        }
         style={{ color: 'var(--text-primary)', textDecoration: 'underline' }}
       >
         {part}
       </a>
-    ) : (
-      part
-    ),
-  );
+    );
+  });
 }
 
 export default function DocsPage({ slug }) {
