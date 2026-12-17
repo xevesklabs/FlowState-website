@@ -7,31 +7,35 @@ const Starfield = memo(function Starfield() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let animationFrameId;
+    if (!ctx) return;
 
-    // Handle high-DPI displays for crisp rendering
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let animationFrameId = null;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
     const setCanvasSize = () => {
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      ctx.scale(dpr, dpr);
-      canvas.style.width = window.innerWidth + 'px';
-      canvas.style.height = window.innerHeight + 'px';
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
     };
-    
+
     setCanvasSize();
-    window.addEventListener('resize', setCanvasSize);
 
     function createStar(w, h) {
-      // Pick a random angle (0 to 360 degrees) and a very slow speed
       const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 0.05 + 0.01; 
+      const speed = Math.random() * 0.05 + 0.01;
 
       return {
         x: Math.random() * w,
         y: Math.random() * h,
         size: Math.random() > 0.95 ? 2.0 : Math.random() > 0.7 ? 1.2 : 0.8,
-        baseOpacity: Math.random() * 0.3 + 0.2, // 0.2 to 0.5
+        baseOpacity: Math.random() * 0.3 + 0.2,
         dx: Math.cos(angle) * speed,
         dy: Math.sin(angle) * speed,
         twinkleSpeed: Math.random() * 0.01 + 0.005,
@@ -39,59 +43,89 @@ const Starfield = memo(function Starfield() {
       };
     }
 
-    // Initialize stars
-    const numStars = 140;
-    const stars = Array.from({ length: numStars }).map(() => 
-      createStar(window.innerWidth, window.innerHeight)
-    );
+    const numStars = width < 768 ? 75 : 130;
+    const stars = Array.from({ length: numStars }, () => createStar(width, height));
 
-    let time = 0;
-    const render = () => {
-      time += 1;
-      
-      // Clear canvas
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const drawFrame = (time, animatePositions) => {
+      ctx.clearRect(0, 0, width, height);
 
-      stars.forEach((star) => {
-        // Move star continuously in its own unique direction
-        star.x += star.dx;
-        star.y += star.dy;
+      for (let i = 0; i < stars.length; i += 1) {
+        const star = stars[i];
+        if (animatePositions) {
+          star.x += star.dx;
+          star.y += star.dy;
 
-        // Wrap around screen edges seamlessly if they drift too far off-screen
-        if (star.x < -20) star.x = window.innerWidth + 20;
-        else if (star.x > window.innerWidth + 20) star.x = -20;
+          if (star.x < -20) star.x = width + 20;
+          else if (star.x > width + 20) star.x = -20;
 
-        if (star.y < -20) star.y = window.innerHeight + 20;
-        else if (star.y > window.innerHeight + 20) star.y = -20;
+          if (star.y < -20) star.y = height + 20;
+          else if (star.y > height + 20) star.y = -20;
+        }
 
-        // Twinkle effect (sine wave oscillation)
-        const twinkle = Math.sin(time * star.twinkleSpeed + star.twinklePhase);
-        // Alpha bounces around baseOpacity
-        const alpha = Math.max(0.1, Math.min(1, star.baseOpacity + twinkle * 0.4));
+        const twinkle = animatePositions
+          ? Math.sin(time * star.twinkleSpeed + star.twinklePhase)
+          : 0;
+        const alpha = Math.max(0.12, Math.min(0.95, star.baseOpacity + twinkle * 0.38));
+
+        // Lightweight soft halo for larger/brighter stars (avoids expensive ctx.shadowBlur per frame)
+        if (alpha > 0.55 || star.size > 1.2) {
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.size * 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.14).toFixed(3)})`;
+          ctx.fill();
+        }
 
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-        
-        // Add soft glow to brighter stars
-        if (alpha > 0.6 || star.size > 1.2) {
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = `rgba(255, 255, 255, ${alpha})`;
-        } else {
-          ctx.shadowBlur = 0;
-        }
-        
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
         ctx.fill();
-      });
-
-      animationFrameId = requestAnimationFrame(render);
+      }
     };
 
-    render();
+    let time = 0;
+    const renderLoop = () => {
+      if (document.hidden || motionQuery.matches) {
+        animationFrameId = null;
+        return;
+      }
+      time += 1;
+      drawFrame(time, true);
+      animationFrameId = requestAnimationFrame(renderLoop);
+    };
+
+    const startOrRenderOnce = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+      if (motionQuery.matches) {
+        drawFrame(0, false);
+        return;
+      }
+      if (!document.hidden) {
+        animationFrameId = requestAnimationFrame(renderLoop);
+      }
+    };
+
+    const onResize = () => {
+      setCanvasSize();
+      if (motionQuery.matches) drawFrame(0, false);
+    };
+
+    const onVisibilityChange = () => {
+      startOrRenderOnce();
+    };
+
+    startOrRenderOnce();
+    window.addEventListener('resize', onResize, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    motionQuery.addEventListener?.('change', startOrRenderOnce);
 
     return () => {
-      window.removeEventListener('resize', setCanvasSize);
-      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      motionQuery.removeEventListener?.('change', startOrRenderOnce);
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
@@ -103,7 +137,7 @@ const Starfield = memo(function Starfield() {
         top: 0,
         left: 0,
         pointerEvents: 'none',
-        zIndex: 0
+        zIndex: 0,
       }}
       aria-hidden="true"
     />

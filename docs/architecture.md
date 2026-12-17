@@ -70,7 +70,7 @@ All design tokens are CSS custom properties in `src/index.css`:
 --star-white:     #FFFFFF;
 --text-primary:   #F4F4F1;
 --text-secondary: #B8BAB8;
---text-muted:     #70747A;
+--text-muted:     #8B9098;
 --silver:         #D4D6D3;
 --silver-dim:     #979B9A;
 --starlight-warm: #ECEAE3;
@@ -104,7 +104,7 @@ All design tokens are CSS custom properties in `src/index.css`:
 ## State Management & Sizing
 
 - No global state library; all state uses local React `useState` / `useEffect`.
-- **`App.jsx`:** Syncs History API pathname state (`src/lib/router.js`) and re-runs `useScrollReveal(pathname)` so `.reveal` blocks on subpages animate into view cleanly on route navigation.
+- **`App.jsx`:** Syncs History API pathname state (`src/lib/router.js`), lazy-loads `/docs`, `/roadmap`, and `/feedback` via `React.lazy`/`Suspense` to keep the initial landing bundle lean, and re-runs `useScrollReveal(pathname)` cleanly on route navigation.
 - **`Hero.jsx` & `Showcase.jsx`:** Each embeds `<FlowStateWindow />` powered by `useDemoWorkspace()`, keeping Dashboard Urgency Triage, Daily Launchpad, Tasks Kanban, Habits checklists, Markdown Notes, and the Focus timer synchronized in local component state with one-click demo reset and desktop/mobile responsiveness.
 - **Website Analytics & Click Tracking (`src/lib/analytics.js`):** Fires non-blocking cookieless telemetry pings (`POST /api/telemetry/ping`) using an ephemeral per-tab `sessionStorage` ID, `appVersion: "website-1.0.0"`, `platform: "web"`, and strict allowlisted events (`web_page_view:<route>`, `web_showcase_tab:<tab>`, and `web_installer_click:<format>:<placement>` via `navigator.sendBeacon` / `keepalive` fetch with duplicate-click coalescing). Installer click handlers never cancel default anchor navigation so `.exe` and `.msi` downloads always proceed even when analytics is blocked. Honors browser `doNotTrack` / `globalPrivacyControl` signals and `localStorage` opt-out (`Footer.jsx`).
 - **`useDownloadCount`:** Reads `GET /api/stats` and fails silently when the API is unavailable.

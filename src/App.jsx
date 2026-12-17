@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Hero from './sections/Hero.jsx';
@@ -7,12 +7,13 @@ import Features from './sections/Features.jsx';
 import Philosophy from './sections/Philosophy.jsx';
 import Showcase from './sections/Showcase.jsx';
 import Download from './sections/Download.jsx';
-import DocsPage from './pages/DocsPage.jsx';
-import RoadmapPage from './pages/RoadmapPage.jsx';
-import FeedbackPage from './pages/FeedbackPage.jsx';
 import Starfield from './components/Starfield.jsx';
 import { useLocationState } from './lib/router.js';
 import { websiteAnalytics } from './lib/analytics.js';
+
+const DocsPage = lazy(() => import('./pages/DocsPage.jsx'));
+const RoadmapPage = lazy(() => import('./pages/RoadmapPage.jsx'));
+const FeedbackPage = lazy(() => import('./pages/FeedbackPage.jsx'));
 
 function useScrollReveal(routeKey) {
   useEffect(() => {
@@ -37,7 +38,12 @@ function useScrollReveal(routeKey) {
 
 function CursorAtmosphere() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !window.matchMedia('(hover: hover)').matches
+    ) {
+      return;
+    }
 
     const el = document.getElementById('cursor-glow');
     if (!el) return;
@@ -82,11 +88,18 @@ export default function App() {
   }, [pathname]);
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (pathname === '/' && hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
-        requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth' }));
+        requestAnimationFrame(() =>
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }),
+        );
       }
+      return;
+    }
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, [pathname, hash]);
 
@@ -114,13 +127,21 @@ export default function App() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <div className="grain-overlay" aria-hidden="true" />
       <CursorAtmosphere />
       <Starfield />
 
       <Navbar />
 
-      <main>{page}</main>
+      <main id="main-content" tabIndex={-1}>
+        <Suspense fallback={<div className="subpage-loading font-mono">Loading...</div>}>
+          {page}
+        </Suspense>
+      </main>
 
       <Footer />
     </>

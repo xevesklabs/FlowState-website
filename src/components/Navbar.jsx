@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { endpoints } from '../lib/api.js';
 import { navigate, useLocationState } from '../lib/router.js';
 import { websiteAnalytics } from '../lib/analytics.js';
@@ -15,6 +15,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const hamburgerRef = useRef(null);
   const { pathname } = useLocationState();
 
   useEffect(() => {
@@ -26,6 +27,18 @@ export default function Navbar() {
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        hamburgerRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   const isRouteActive = (match) => {
     if (!match) return false;
@@ -76,10 +89,13 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
+          ref={hamburgerRef}
+          type="button"
           className={`navbar__hamburger ${menuOpen ? 'is-open' : ''}`}
           onClick={() => setMenuOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
+          aria-controls="navbar-mobile-drawer"
         >
           <span /><span /><span />
         </button>
@@ -87,7 +103,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="navbar__mobile-menu">
+        <div id="navbar-mobile-drawer" className="navbar__mobile-menu">
           {navLinks.map(({ label, href, match }) => {
             const active = isRouteActive(match);
             return (

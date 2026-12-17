@@ -260,3 +260,13 @@
     padding: 1.5rem;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .subpage-card,
+  .docs-nav__link {
+    transition: none;
+  }
+  .subpage-card:hover {
+    transform: none;
+  }
+}

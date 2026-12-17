@@ -17,6 +17,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Documentation & Guidance Refinements (`src/data/docsContent.js`, `Download.jsx`, `docs/architecture.md`):** Replaced internal component names in user-facing docs with plain-language UI terminology, added clear guidance comparing the temporary browser demo with the persistent desktop installer, labeled `.exe` vs `.msi` downloads consistently, and synced `docs/architecture.md` API snippets.
 - **Product Positioning & Download Links (`Hero.jsx`, `Stats.jsx`, `Features.jsx`, `Philosophy.jsx`, `Showcase.jsx`, `Download.jsx`, `Footer.jsx`, `index.html`):** Updated copy and links to reflect Windows x64 `v1.0.0` (`.exe` and `.msi` assets on `FlowState-Releases`), removed outdated `Open Source` / `100% Offline` / `v2` claims, and disclosed optional `app_open` telemetry with built-in Settings opt-out.
 
+### Fixed
+- **Accessibility & Performance (`Starfield.jsx`, `App.jsx`, `Navbar.jsx`, `index.css`, `Subpages.css`):** Added a keyboard skip-to-main-content link, `Escape` dismissal with focus restoration on the mobile navbar menu, extended `:focus-visible` outlines across all form controls and focusable regions, raised `--text-muted` contrast to `#8B9098`, switched subpages to `React.lazy` code-splitting, fixed canvas DPR resize scaling, replaced per-star `shadowBlur` with lightweight halo circles, and paused `<Starfield />` cleanly under `prefers-reduced-motion` and hidden tabs.
+
 ---
 
 ### Previous Website Alignment

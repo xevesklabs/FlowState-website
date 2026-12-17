@@ -21,7 +21,7 @@
   --star-white: #FFFFFF;
   --text-primary: #F4F4F1;
   --text-secondary: #B8BAB8;
-  --text-muted: #70747A;
+  --text-muted: #8B9098;
   --starlight: var(--star-white);
 
   /* SILVER / STAR DUST */
@@ -99,6 +99,10 @@
     transform: none !important;
     transition: none !important;
   }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* ─── Reset ──────────────────────────────────────────────── */
@@ -128,9 +132,41 @@ img, video { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; border: none; background: none; font-family: inherit; }
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 2px solid var(--starlight);
   outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: var(--starlight);
+  color: var(--bg-black);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top var(--duration-fast) var(--ease-smooth);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.subpage-loading {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 ul, ol { list-style: none; }
 
