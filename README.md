@@ -7,7 +7,7 @@ The official product website for **FlowState** — a local-first Windows desktop
 
 ---
 
-Select the logo at the top left of either demo to return to Dashboard. Start a Focus session to see its live countdown across tabs. Reset returns the timer to idle.
+Both interactive demo windows (`Hero` and `Showcase`) show only the clickable logo at the top left (clicking it returns to `Dashboard`), with no yellow accent, logo dot, wordmark, breadcrumb, or bottom tab captions. Focus starts idle with an empty top bar — opening the `Focus` tab keeps it empty until a session is manually started, at which point a live countdown appears across tabs, freezes when paused, and clears when cancelled, completed, or reset.
 
 ## What is FlowState?
 
@@ -78,7 +78,7 @@ flowstate-website/
     │   ├── showcase/                 # Interactive v1.0.0 desktop demonstrations
     │   │   ├── demoData.js           # Synthetic local demo dataset
     │   │   ├── useDemoWorkspace.js   # Local interactive state + drift-resistant countdown
-    │   │   ├── FlowStateWindow.jsx/.css # Breath Bar, sidebar/mobile nav shell & window chrome
+    │   │   ├── FlowStateWindow.jsx/.css # Minimal titlebar (icon-only logo & active timer), nav shell
     │   │   ├── DashboardView.jsx     # Interactive Urgency Triage, Daily Launchpad & 30-day score
     │   │   ├── TasksView.jsx         # Three-column Kanban board, filters, search, card moves
     │   │   ├── HabitsView.jsx        # Daily Action Checklist, streaks, 30-day dots, add/pause/delete

@@ -105,7 +105,7 @@ All design tokens are CSS custom properties in `src/index.css`:
 
 - No global state library; all state uses local React `useState` / `useEffect`.
 - **`App.jsx`:** Syncs History API pathname state (`src/lib/router.js`), lazy-loads `/docs`, `/roadmap`, and `/feedback` via `React.lazy`/`Suspense` to keep the initial landing bundle lean, and re-runs `useScrollReveal(pathname)` cleanly on route navigation.
-- **`Hero.jsx` & `Showcase.jsx`:** Each embeds `<FlowStateWindow />` powered by `useDemoWorkspace()`, keeping Dashboard Urgency Triage, Daily Launchpad, Tasks Kanban, Habits checklists, Markdown Notes, and the Focus timer synchronized in local component state with one-click demo reset and desktop/mobile responsiveness.
+- **`Hero.jsx` & `Showcase.jsx`:** Each embeds `<FlowStateWindow />` powered by `useDemoWorkspace()`, keeping Dashboard Urgency Triage, Daily Launchpad, Tasks Kanban, Habits checklists, Markdown Notes, and Focus synchronized in local component state with desktop/mobile responsiveness. The top bar displays only the clickable top-left Dashboard logo (no amber accent, urgency dot, wordmark, breadcrumb, or bottom tab caption). Focus starts idle; opening `Focus` leaves the top-bar center empty, starting a session shows a live countdown across tabs, pausing freezes it, and cancelling, completing, or resetting clears it.
 - **Website Analytics & Click Tracking (`src/lib/analytics.js`):** Fires non-blocking cookieless telemetry pings (`POST /api/telemetry/ping`) using an ephemeral per-tab `sessionStorage` ID, `appVersion: "website-1.0.0"`, `platform: "web"`, and strict allowlisted events (`web_page_view:<route>`, `web_showcase_tab:<tab>`, and `web_installer_click:<format>:<placement>` via `navigator.sendBeacon` / `keepalive` fetch with duplicate-click coalescing). Installer click handlers never cancel default anchor navigation so `.exe` and `.msi` downloads always proceed even when analytics is blocked. Honors browser `doNotTrack` / `globalPrivacyControl` signals and `localStorage` opt-out (`Footer.jsx`).
 - **`useDownloadCount`:** Reads `GET /api/stats` and fails silently when the API is unavailable.
 
@@ -152,8 +152,6 @@ export const endpoints = {
 ## Current Known Limitations
 
 * **Testing & Linting:** `npm test` runs Node (`node --test`) unit and SSR regression tests (`tests/analytics.test.js`, `tests/websiteRegression.test.js`), and `npm run lint` runs syntax, JSON, asset, and public-disclosure policy checks (`scripts/lint.mjs`). Full interactive pointer checks on desktop and mobile rely on browser verification alongside SSR assertions.
-The shared window uses an icon-only Dashboard shortcut and renders the titlebar countdown from the active session. Fresh and reset workspaces start idle.
-
-* **Demo Persistence:** Interactive window edits live in browser memory (`useDemoWorkspace`) and reset when reloaded or when clicking `Reset` in the demo Breath Bar.
+* **Demo Behavior & Persistence:** The shared `<FlowStateWindow />` uses an icon-only Dashboard shortcut, keeps Focus idle on initial load and reset, and renders the center titlebar countdown only while a session is running or paused. Interactive edits live in browser memory (`useDemoWorkspace`) and reset when reloaded or when clicking `Reset`.
 
 *Rule: Never commit `.env`. Always use `.env.example` as the committed template.*

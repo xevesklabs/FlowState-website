@@ -24,8 +24,8 @@ export const DOC_TOPICS = [
       {
         heading: 'Try the Interactive Demo vs Desktop App',
         paragraphs: [
-          'The interactive previews on the home page let you test Dashboard triage, Kanban card moves, Markdown Write/Preview, Habit checklists, and Focus timers right in your browser using temporary in-memory demo data (click Reset in the preview titlebar anytime to restore defaults).',
-          'For persistent local storage across sessions, global keyboard shortcuts, custom themes, JSON backups, and signed updates, download the native Windows desktop installer.',
+          'The interactive previews on the home page let you test Dashboard triage, Kanban card moves, Markdown Write/Preview, Habit checklists, and Focus timers right in your browser using temporary in-memory demo data. Click the top-left logo in either preview anytime to return to Dashboard, or click Reset to restore defaults.',
+          'The preview Focus timer starts idle so the top bar stays clear when opening Focus; once you manually start a session, the live countdown tracks across tabs, freezes when paused, and clears when cancelled, completed, or reset. For persistent local storage across sessions, global keyboard shortcuts, custom themes, JSON backups, and signed updates, download the native Windows desktop installer.',
         ],
       },
       {
