@@ -2,27 +2,38 @@ import { useState, useRef, useEffect } from 'react';
 import { BookOpen } from 'lucide-react';
 import { endpoints } from '../lib/api.js';
 import { navigate } from '../lib/router.js';
+import { FlowStateWindow } from '../components/showcase/FlowStateWindow.jsx';
 import './Hero.css';
 
 export default function Hero() {
   const mockupRef = useRef(null);
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
+  const [isInteracting, setIsInteracting] = useState(false);
+  const [activeScreen, setActiveScreen] = useState('dashboard');
 
   useEffect(() => {
     const handleMouseMove = (e) => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (
+        isInteracting ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !window.matchMedia('(hover: hover)').matches
+      ) {
+        return;
+      }
       if (!mockupRef.current) return;
 
       const { innerWidth, innerHeight } = window;
-      const x = (e.clientX / innerWidth - 0.5) * 4;
-      const y = (e.clientY / innerHeight - 0.5) * -4;
+      const x = (e.clientX / innerWidth - 0.5) * 3;
+      const y = (e.clientY / innerHeight - 0.5) * -3;
 
       setRotation({ x: y, y: x });
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  }, [isInteracting]);
+
+  const effectiveRotation = isInteracting ? { x: 0, y: 0 } : rotation;
 
   return (
     <section className="hero" id="hero" aria-label="Hero">
@@ -73,34 +84,30 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__mockup-wrapper reveal reveal-delay-3">
+        <div
+          className="hero__mockup-wrapper reveal reveal-delay-3"
+          aria-label="Interactive FlowState v1.0.0 workspace preview"
+          onMouseEnter={() => setIsInteracting(true)}
+          onMouseLeave={() => setIsInteracting(false)}
+          onFocusCapture={() => setIsInteracting(true)}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setIsInteracting(false);
+            }
+          }}
+        >
           <div
             className="hero__mockup-frame"
             ref={mockupRef}
             style={{
-              transform: `perspective(1000px) rotateX(${rotation.x}deg) rotateY(${rotation.y}deg) translateY(${rotation.x * 2}px)`,
+              transform: `perspective(1200px) rotateX(${effectiveRotation.x}deg) rotateY(${effectiveRotation.y}deg) translateY(${effectiveRotation.x * 1.5}px)`,
             }}
           >
-            <div className="hero__mockup-chrome">
-              <div className="chrome-dots" aria-hidden="true">
-                <span className="chrome-dot red" />
-                <span className="chrome-dot yellow" />
-                <span className="chrome-dot green" />
-              </div>
-              <span className="hero__mockup-title font-mono">
-                FlowState v1.0.0 — Dashboard
-              </span>
-              <div className="hero__mockup-spacer" />
-            </div>
-            <div className="hero__mockup-content">
-              <img
-                src="/screenshots/dashboard.png"
-                alt="FlowState v1.0.0 Dashboard showing Urgency Triage, Daily Launchpad, Breath Bar, and 30-Day Productivity Score"
-                className="hero__screenshot"
-                width="1280"
-                height="800"
-              />
-            </div>
+            <FlowStateWindow
+              activeScreen={activeScreen}
+              onScreenChange={setActiveScreen}
+              variant="hero"
+            />
           </div>
         </div>
       </div>

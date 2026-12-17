@@ -11,7 +11,7 @@ The official product website for **FlowState** — a local-first Windows desktop
 
 FlowState is a zero-latency desktop productivity app. All your tasks, habits, notes, and Focus sessions live entirely on your device using SQLite. No cloud. No subscriptions. No privacy trade-offs.
 
-This repository is the **product website** — a React + Vite single-page app styled in the Starlight monochrome aesthetic that showcases genuine v1.0.0 desktop screenshots, public documentation, a near-term public roadmap, issue/feedback links to `FlowState-Releases`, and Windows installer downloads.
+This repository is the **product website** — a React + Vite single-page app styled in the Starlight monochrome aesthetic that provides interactive browser demonstrations of the FlowState `v1.0.0` desktop workspace, public documentation, a near-term public roadmap, issue/feedback links to `FlowState-Releases`, and Windows installer downloads.
 
 ---
 
@@ -43,7 +43,6 @@ flowstate-website/
 │   ├── architecture.md               # Technical architecture reference
 │   └── changelog.md                  # Full feature history
 ├── public/
-│   ├── screenshots/                  # Genuine v1.0.0 desktop screenshots (synthetic demo data)
 │   ├── logo.png                      # FlowState navbar & favicon icon
 │   ├── favicon.jpg                   # Legacy favicon asset
 │   ├── icons.svg
@@ -68,15 +67,24 @@ flowstate-website/
     │   ├── RoadmapPage.jsx           # Limited near-term public roadmap (/roadmap)
     │   └── FeedbackPage.jsx          # Bug report and feature request routing (/feedback)
     ├── components/
+    │   ├── showcase/                 # Interactive v1.0.0 desktop demonstrations
+    │   │   ├── demoData.js           # Synthetic local demo dataset
+    │   │   ├── useDemoWorkspace.js   # Local interactive state + drift-resistant countdown
+    │   │   ├── FlowStateWindow.jsx/.css # Breath Bar, sidebar/mobile nav shell & window chrome
+    │   │   ├── DashboardView.jsx     # Interactive Urgency Triage, Daily Launchpad & 30-day score
+    │   │   ├── TasksView.jsx         # Three-column Kanban board, filters, search, card moves
+    │   │   ├── HabitsView.jsx        # Daily Action Checklist, streaks, 30-day dots, add/pause/delete
+    │   │   ├── NotesView.jsx         # Markdown Write/Preview editor, #tags, search & entity links
+    │   │   └── FocusView.jsx         # Focus & Break modes, presets/custom timer & task linking
     │   ├── Navbar.jsx / .css         # Sticky glassmorphism top navbar with SPA links
     │   ├── Footer.jsx / .css         # Brand column, nav links, release & docs links
     │   └── Starfield.jsx             # Animated HTML5 Canvas starfield backdrop
     └── sections/
-        ├── Hero.jsx / .css           # Above-the-fold hero with genuine Dashboard v1.0.0 screenshot
+        ├── Hero.jsx / .css           # Above-the-fold hero with interactive FlowStateWindow preview
         ├── Stats.jsx / .css          # 4-item horizontal trust bar
         ├── Features.jsx / .css       # Asymmetric bento feature grid
         ├── Philosophy.jsx / .css     # Local-first architecture & privacy disclosure
-        ├── Showcase.jsx / .css       # Tab switcher displaying genuine v1.0.0 module screenshots
+        ├── Showcase.jsx / .css       # 5-tab interactive FlowState v1.0.0 module demo
         └── Download.jsx / .css       # Windows v1.0.0 (.exe / .msi) download card & resources
 ```
 
@@ -128,11 +136,11 @@ npm run preview   # Preview the production build locally
 | Section / Route | Description |
 |---|---|
 | **Navbar** | Sticky top bar with FlowState icon + wordmark, section & subpage links (`Features`, `Docs`, `Roadmap`, `Feedback`), and Download CTA |
-| **Hero** | Editorial headline, dual CTA pair, trust strip, and genuine v1.0.0 `Dashboard` screenshot |
+| **Hero** | Editorial headline, dual CTA pair, trust strip, and interactive `FlowStateWindow` preview |
 | **Stats** | 4-item trust bar: Local-First · Instant UI · Private · Free for Windows |
 | **Features** | Asymmetric bento grid showcasing Tasks, Habits, Notes, Focus, Themes, and Backup & Restore |
 | **Philosophy** | Local-first privacy posture explaining on-device SQLite storage and optional launch telemetry opt-out |
-| **Showcase** | Interactive tab switcher displaying genuine v1.0.0 screenshots for Dashboard, Tasks, Notes, Habits, and Focus |
+| **Showcase** | Interactive 5-tab `v1.0.0` demonstration across Dashboard, Tasks, Notes, Habits, and Focus |
 | **Download** | Windows v1.0.0 `.exe` and `.msi` downloads, SmartScreen guidance, live download count, and Docs/Roadmap/Feedback resource cards |
 | **Docs (`/docs`)** | Public v1.0.0 guides: Overview, Features, Installation, Data Storage & Privacy, Updates & Troubleshooting, Changelog |
 | **Roadmap (`/roadmap`)** | Limited public focus areas: stability, bug fixes, usability refinements, and user-feedback-driven improvements |

@@ -44,7 +44,7 @@ App.jsx (History API routing via src/lib/router.js + vercel.json SPA rewrites)
 
 ---
 
-> Note: `Hero` and `Showcase` display static screenshots (`public/screenshots/*.png`) captured from `FlowState v1.0.0` using isolated synthetic demo data, keeping the website decoupled from the desktop SQLite runtime.
+> Note: `Hero` and `Showcase` render `<FlowStateWindow />` (`src/components/showcase/`), an interactive React recreation of `FlowState v1.0.0` backed purely by in-memory browser demo state (`useDemoWorkspace.js`), keeping the website decoupled from the desktop SQLite runtime.
 
 ---
 
@@ -105,7 +105,7 @@ All design tokens are CSS custom properties in `src/index.css`:
 
 - No global state library; all state uses local React `useState` / `useEffect`.
 - **`App.jsx`:** Syncs History API pathname state (`src/lib/router.js`) and re-runs `useScrollReveal(pathname)` so `.reveal` blocks on subpages animate into view cleanly on route navigation.
-- **`Showcase.jsx`:** Tracks the active screenshot tab (`Dashboard`, `Tasks`, `Notes`, `Habits`, `Focus`) across genuine `v1.0.0` desktop captures.
+- **`Hero.jsx` & `Showcase.jsx`:** Each embeds `<FlowStateWindow />` powered by `useDemoWorkspace()`, keeping Dashboard Urgency Triage, Daily Launchpad, Tasks Kanban, Habits checklists, Markdown Notes, and the Focus timer synchronized in local component state with one-click demo reset and desktop/mobile responsiveness.
 - **`useDownloadCount`:** The sole network hook (`GET /api/stats`), failing silently when the API is unavailable.
 
 ---
@@ -148,7 +148,7 @@ export const endpoints = {
 
 ## Current Known Limitations
 
-* **Testing & Linting:** `package.json` defines `dev`, `build`, and `preview`; automated tests and ESLint are not yet configured in this repository.
-* **Interactive Showcase:** `Hero` and `Showcase` currently display static `v1.0.0` screenshots (`public/screenshots/*.png`) rather than live interactive component previews.
+* **Testing & Linting:** Automated DOM unit/integration tests and ESLint are tracked as upcoming website milestones.
+* **Demo Persistence:** Interactive window edits live in browser memory (`useDemoWorkspace`) and reset when reloaded or when clicking `Reset` in the demo Breath Bar.
 
 *Rule: Never commit `.env`. Always use `.env.example` as the committed template.*

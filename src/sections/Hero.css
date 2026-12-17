@@ -120,62 +120,10 @@
   transition: transform var(--duration-medium) var(--ease-out);
 }
 
-.hero__mockup-chrome {
-  height: 40px;
-  background: var(--bg-raised);
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  padding: 0 1rem;
-  justify-content: space-between;
-}
-
-.chrome-dots {
-  width: 60px;
-  display: flex;
-  gap: 6px;
-}
-
-.chrome-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-.chrome-dot.red { background: var(--border-bright); }
-.chrome-dot.yellow { background: var(--border-bright); }
-.chrome-dot.green { background: var(--border-bright); }
-
-.hero__mockup-content {
-  position: relative;
-  height: auto;
-  overflow: hidden;
-  background: #050507;
-}
-
-.hero__screenshot {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 @media (max-width: 768px) {
   .hero__inner {
     padding-top: 4rem;
   }
-  .hero__mockup-content {
-    height: auto;
-  }
-}
-
-.hero__mockup-title {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  flex-grow: 1;
-  text-align: center;
-}
-
-.hero__mockup-spacer {
-  width: 60px;
 }
 
 
