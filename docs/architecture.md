@@ -116,9 +116,11 @@ All design tokens are CSS custom properties in `src/index.css`:
 `src/lib/api.js` centralises all endpoint URLs:
 
 ```js
+const env = import.meta.env || {};
+
 export const API_BASE =
-  (import.meta.env.VITE_API_URL || '').trim() ||
-  (import.meta.env.PROD
+  (env.VITE_API_URL || '').trim() ||
+  (env.PROD
     ? 'https://flowstate-api-x8bf.onrender.com'
     : 'http://localhost:5000');
 

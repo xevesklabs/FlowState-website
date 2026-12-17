@@ -22,6 +22,13 @@ export const DOC_TOPICS = [
         ],
       },
       {
+        heading: 'Try the Interactive Demo vs Desktop App',
+        paragraphs: [
+          'The interactive previews on the home page let you test Dashboard triage, Kanban card moves, Markdown Write/Preview, Habit checklists, and Focus timers right in your browser using temporary in-memory demo data (click Reset in the preview titlebar anytime to restore defaults).',
+          'For persistent local storage across sessions, global keyboard shortcuts, custom themes, JSON backups, and signed updates, download the native Windows desktop installer.',
+        ],
+      },
+      {
         heading: 'What Is Included in v1.0.0',
         bullets: [
           'Dashboard command center with Urgency Triage, Daily Launchpad, and 30-day Productivity Score.',
@@ -55,7 +62,7 @@ export const DOC_TOPICS = [
         bullets: [
           'Workflow columns: organize tasks cleanly across To Do, In Progress, and Done.',
           'Derived Overdue status: overdue tasks stay highlighted in their current workflow column until completed or rescheduled; completing a task clears overdue highlighting automatically.',
-          'Editing & deadlines: open any task in TaskDrawer to edit descriptions, priority (High / Medium / Low), local due date and time, or click Clear deadline.',
+          'Editing & deadlines: click any task card to open the task detail drawer to edit descriptions, priority (High / Medium / Low), local due date and time, or click Clear deadline.',
           'Filtering & accessibility: search titles and descriptions, filter by priority or deadline window (Overdue, Today, Next 7d, No deadline), drag cards or use keyboard Move / Complete controls, and confirm before deleting.',
         ],
       },
@@ -193,9 +200,10 @@ export const DOC_TOPICS = [
       {
         heading: 'v1.0.0 — Initial Public Release (Windows x64)',
         bullets: [
-          'Core Workspaces: Dashboard (Urgency Triage, Daily Launchpad, 30-Day Productivity Score), 3-column Tasks Kanban + TaskDrawer, Markdown Write/Preview Notes with #tags and bidirectional Connected Knowledge links, Habits with custom weekday schedules and reusable action checklists, and Focus + Break timers with task linking and restart recovery.',
+          'Dashboard & Triage: Urgency Triage, Daily Launchpad habit check-ins, and 30-Day Productivity Score heatmap.',
+          'Core Workspaces: 3-column Tasks Kanban board with task detail drawer, Markdown Write/Preview Notes with #tags and bidirectional Connected Knowledge links, Habits with custom weekday schedules and reusable action checklists, and Focus + Break timers with task linking and restart recovery.',
           'Desktop Shell & Personalization: Adaptive Breath Bar with Ctrl+K Command Palette, Left/Right/Topbar layouts, floating panel options, 6 built-in themes + custom theme editor, and accessibility/reduced-motion support.',
-          'Data Safety & Privacy: Local SQLite database (`flowstate.db`), versioned JSON Backup & Restore with pre-restore SQLite safety snapshots, forward-schema guard, locally bundled fonts, strict HTTPS production endpoints, and one-click telemetry opt-out in Settings.',
+          'Data Safety & Privacy: Local SQLite database (`flowstate.db`), versioned JSON Backup & Restore with pre-restore SQLite safety snapshots, forward-schema guard, bundled offline fonts, strict HTTPS production endpoints, and one-click telemetry opt-out in Settings.',
           'Windows Installers & Updates: Unsigned Windows x64 NSIS (.exe) and WiX (.msi) installers with official Starlight branding, upgrade preservation, cross-installer downgrade protection, and signed in-app update verification via FlowState-Releases.',
         ],
       },

@@ -86,7 +86,7 @@ export default function Download() {
                   className="download__alt-link"
                   onClick={() => websiteAnalytics.handleInstallerLinkClick('msi', 'download')}
                 >
-                  Download .msi
+                  Windows Installer (.msi)
                 </a>
                 <span aria-hidden="true">·</span>
                 <a
@@ -100,8 +100,11 @@ export default function Download() {
               </div>
 
               {count !== null && (
-                <p className="download__count font-mono">
-                  {count.toLocaleString()} downloads
+                <p
+                  className="download__count font-mono"
+                  title="Recorded Windows (.exe) installer downloads via FlowState API"
+                >
+                  {count.toLocaleString()} Windows (.exe) downloads
                 </p>
               )}
 

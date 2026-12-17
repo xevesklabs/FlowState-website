@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Public Docs, Roadmap & Feedback Pages (`src/pages/DocsPage.jsx`, `RoadmapPage.jsx`, `FeedbackPage.jsx`, `src/data/docsContent.js`, `vercel.json`):** Added client-side routes (`/docs`, `/docs/:topic`, `/roadmap`, `/feedback`) with Vercel SPA rewrite fallback covering overview, module guides, Windows setup + SmartScreen, SQLite/telemetry/backup privacy guarantees, signed updates/troubleshooting, `v1.0.0` changelog, post-1.0 stability roadmap, and public `FlowState-Releases` issue-reporting links.
 
 ### Changed
+- **Documentation & Guidance Refinements (`src/data/docsContent.js`, `Download.jsx`, `docs/architecture.md`):** Replaced internal component names in user-facing docs with plain-language UI terminology, added clear guidance comparing the temporary browser demo with the persistent desktop installer, labeled `.exe` vs `.msi` downloads consistently, and synced `docs/architecture.md` API snippets.
 - **Product Positioning & Download Links (`Hero.jsx`, `Stats.jsx`, `Features.jsx`, `Philosophy.jsx`, `Showcase.jsx`, `Download.jsx`, `Footer.jsx`, `index.html`):** Updated copy and links to reflect Windows x64 `v1.0.0` (`.exe` and `.msi` assets on `FlowState-Releases`), removed outdated `Open Source` / `100% Offline` / `v2` claims, and disclosed optional `app_open` telemetry with built-in Settings opt-out.
 
 ---
