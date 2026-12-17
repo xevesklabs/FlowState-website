@@ -46,7 +46,7 @@ flowstate-website/
 │   └── changelog.md                  # Full feature history
 ├── public/
 │   ├── logo.png                      # FlowState star for navigation and previews
-│   ├── favicon.png                   # Browser tab icon
+│   ├── flowstate-star.png            # Transparent browser tab icon
 │   ├── favicon.ico                   # Browser tab icon fallback
 │   ├── icons.svg
 │   ├── robots.txt

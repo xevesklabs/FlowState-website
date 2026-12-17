@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+- Gave the transparent browser icon a new URL so browsers can refresh the previous dark tile.
+
 - Switched the site logo and browser icons to the transparent star and retired the JPEG favicon.
 
 - Updated the navbar, footer, interactive previews, and browser favicon to use the new FlowState star.
