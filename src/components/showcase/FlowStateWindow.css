@@ -32,20 +32,14 @@
 }
 
 
-.fs-breathbar__left {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-width: 0;
-}
 
 .fs-breathbar__logo-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
+  justify-self: start;
+  width: 24px;
   height: 24px;
   border-radius: 6px;
   padding: 0;
@@ -64,14 +58,6 @@
 }
 
 
-.fs-breathbar__tag {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 .fs-breathbar__center {
   display: inline-flex;
@@ -1798,7 +1784,4 @@
     padding-inline: 0.5rem;
   }
 
-  .fs-breathbar__left {
-    gap: 0.25rem;
-  }
 }

@@ -162,7 +162,10 @@ test('SSR render verifies interactive windows, download links, docs, roadmap, an
   assert.ok(focusWindowHtml.includes('START'));
   assert.equal(focusWindowHtml.includes('fs-breathbar__center'), false);
   assert.equal(showcaseHtml.includes('showcase__caption'), false);
-  assert.match(tasksWindowHtml, /aria-current="page">Tasks<\/span>/);
+  for (const html of [heroHtml, showcaseHtml, tasksWindowHtml]) {
+    assert.match(html, /<button[^>]+aria-label="Go to Dashboard"[^>]*><img[^>]+logo\.png[^>]*><\/button>/);
+    assert.doesNotMatch(html, /Demo breadcrumb|fs-breathbar__tag/);
+  }
 
   const downloadHtml = renderToString(React.createElement(Download));
   assert.ok(downloadHtml.includes('/api/downloads/windows'));

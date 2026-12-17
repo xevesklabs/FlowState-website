@@ -7,7 +7,7 @@ The official product website for **FlowState** — a local-first Windows desktop
 
 ---
 
-Both demo windows show the current screen in the upper-left breadcrumb. Start a Focus session to see its live countdown across tabs. Reset returns the timer to idle.
+Select the logo at the top left of either demo to return to Dashboard. Start a Focus session to see its live countdown across tabs. Reset returns the timer to idle.
 
 ## What is FlowState?
 

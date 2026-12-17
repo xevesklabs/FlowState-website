@@ -22,14 +22,6 @@ const NAV_ITEMS = [
   { id: 'notes', label: 'NOTES', icon: FileText },
 ];
 
-const TITLES = {
-  dashboard: 'Dashboard',
-  tasks: 'Tasks',
-  habits: 'Habits',
-  focus: 'Focus',
-  notes: 'Notes',
-};
-
 export function FlowStateWindow({ activeScreen, onScreenChange, variant = 'showcase' }) {
   const workspace = useDemoWorkspace();
   const current = activeScreen || 'dashboard';
@@ -59,22 +51,15 @@ export function FlowStateWindow({ activeScreen, onScreenChange, variant = 'showc
     >
       {/* Breath Bar Titlebar */}
       <div className="fs-breathbar">
-        <nav className="fs-breathbar__left" aria-label="Demo breadcrumb">
-          <button
-            type="button"
-            className="fs-breathbar__logo-btn"
-            onClick={() => onScreenChange('dashboard')}
-            aria-label="Go to Dashboard"
-            title="FlowState v1.0.0"
-          >
-            <img src="/logo.png" alt="" className="fs-breathbar__logo" width="16" height="16" />
-            <span>FlowState</span>
-          </button>
-          <span aria-hidden="true">/</span>
-          <span className="fs-breathbar__tag font-mono" aria-current="page">
-            {TITLES[current] || 'Dashboard'}
-          </span>
-        </nav>
+        <button
+          type="button"
+          className="fs-breathbar__logo-btn"
+          onClick={() => onScreenChange('dashboard')}
+          aria-label="Go to Dashboard"
+          title="Go to Dashboard"
+        >
+          <img src="/logo.png" alt="" className="fs-breathbar__logo" width="16" height="16" />
+        </button>
 
         {focusActive && (
           <button

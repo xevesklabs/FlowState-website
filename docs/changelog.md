@@ -7,7 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-Removed amber demo accents, the logo dot, and tab captions. Added active-screen breadcrumbs and show the countdown only after a visitor starts a session.
+Removed amber demo accents, the logo dot, and tab captions. The top-left control now shows only the logo. The countdown appears after a visitor starts a session.
 
 ### Added
 - **Regression Suite & Repository Lint Script (`tests/websiteRegression.test.js`, `scripts/lint.mjs`, `package.json`):** Added automated release-URL safety assertions, interactive demo snapshot/habit helper tests, `vercel.json`/`sitemap.xml` route parity verification, full React SSR render coverage across `/` (Hero/Showcase/Download/Footer) and subpages (`/docs`, `/roadmap`, `/feedback`), plus `npm run lint` (`scripts/lint.mjs`) validating JSON, JS, JSX syntax, asset paths, and public disclosure rules.
