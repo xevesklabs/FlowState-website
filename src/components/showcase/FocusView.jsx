@@ -22,9 +22,10 @@ const PRESET_MINUTES = [15, 25, 45, 60, 90];
 export function FocusView({ workspace, onNavigate }) {
   const {
     focus,
+    focusDurationMinutes,
     derived,
     setFocusMode,
-    setFocusDurationMinutes,
+    setFocusDurationMinutes: updateFocusMinutes,
     startOrResumeFocus,
     pauseFocus,
     cancelOrResetFocus,
@@ -33,7 +34,7 @@ export function FocusView({ workspace, onNavigate }) {
   } = workspace;
 
   const [customMinutes, setCustomMinutes] = useState(
-    String(Math.round(focus.plannedSeconds / 60) || 25)
+    String(focusDurationMinutes || 25)
   );
 
   const activeMode = FOCUS_MODES[focus.mode] || FOCUS_MODES.focus;
@@ -44,7 +45,6 @@ export function FocusView({ workspace, onNavigate }) {
       : 0;
 
   const linkedTask = derived.activeTasks.find((t) => t.id === focus.linkedTaskId) || null;
-  const plannedMinutes = Math.round(focus.plannedSeconds / 60);
 
   const statusText =
     focus.status === 'running'
@@ -59,7 +59,7 @@ export function FocusView({ workspace, onNavigate }) {
     e.preventDefault();
     const parsed = parseInt(customMinutes, 10);
     if (!Number.isNaN(parsed) && parsed > 0) {
-      setFocusDurationMinutes(parsed);
+      updateFocusMinutes(parsed);
     }
   };
 
@@ -83,7 +83,7 @@ export function FocusView({ workspace, onNavigate }) {
             </>
           ) : (
             <>
-              <VolumeX size={13} aria-hidden="true" /> Chime Off
+              <VolumeX size={13} aria-hidden="true" /> Muted
             </>
           )}
         </button>
@@ -91,20 +91,23 @@ export function FocusView({ workspace, onNavigate }) {
 
       {/* Mode tabs matching Focus screen */}
       <div className="fs-focus-mode-tabs" role="group" aria-label="Session mode">
-        {Object.values(FOCUS_MODES).map((mode) => (
-          <button
-            key={mode.id}
-            type="button"
-            className={`fs-subtab font-mono ${focus.mode === mode.id ? 'is-active' : ''}`}
-            onClick={() => {
-              setFocusMode(mode.id);
-              setCustomMinutes(String(mode.defaultMinutes));
-            }}
-            aria-pressed={focus.mode === mode.id}
-          >
-            {mode.label}
-          </button>
-        ))}
+        {Object.values(FOCUS_MODES).map((mode) => {
+          const tabLabel =
+            mode.id === 'focus' ? `FOCUS (${focusDurationMinutes}M)` : mode.label;
+          return (
+            <button
+              key={mode.id}
+              type="button"
+              className={`fs-subtab font-mono ${focus.mode === mode.id ? 'is-active' : ''}`}
+              onClick={() => {
+                setFocusMode(mode.id);
+              }}
+              aria-pressed={focus.mode === mode.id}
+            >
+              {tabLabel}
+            </button>
+          );
+        })}
       </div>
 
       {/* Timer Card */}
@@ -136,12 +139,12 @@ export function FocusView({ workspace, onNavigate }) {
               <button
                 key={mins}
                 type="button"
-                className={`fs-pill-btn font-mono ${plannedMinutes === mins ? 'is-active' : ''}`}
+                className={`fs-pill-btn font-mono ${focusDurationMinutes === mins && focus.mode === 'focus' ? 'is-active' : ''}`}
                 onClick={() => {
-                  setFocusDurationMinutes(mins);
+                  updateFocusMinutes(mins);
                   setCustomMinutes(String(mins));
                 }}
-                aria-pressed={plannedMinutes === mins}
+                aria-pressed={focusDurationMinutes === mins && focus.mode === 'focus'}
               >
                 {mins}m
               </button>

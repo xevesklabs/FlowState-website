@@ -209,7 +209,7 @@ export function NotesView({ workspace, onNavigate }) {
             <input
               type="search"
               className="fs-input fs-input--search"
-              placeholder="Search title, content, #tags..."
+              placeholder="Search notes or #tags..."
               aria-label="Search notes"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -256,7 +256,11 @@ export function NotesView({ workspace, onNavigate }) {
             ) : (
               filteredNotes.map((note) => {
                 const isSelected = activeNote?.id === note.id;
-                const excerpt = note.content.replace(/[#*`\-]/g, '').trim().slice(0, 52);
+                const excerpt = note.content
+                  .replace(/(^|\n)\s*[-*]\s+/g, ' ')
+                  .replace(/[#*`]/g, '')
+                  .trim()
+                  .slice(0, 52);
                 return (
                   <button
                     key={note.id}

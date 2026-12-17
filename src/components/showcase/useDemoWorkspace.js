@@ -22,6 +22,8 @@ export function getHabitStreak(habit) {
 export function useDemoWorkspace() {
   const [snapshot, setSnapshot] = useState(createDemoSnapshot);
   const [lastDeletedTask, setLastDeletedTask] = useState(null);
+  const [resetEpoch, setResetEpoch] = useState(0);
+  const [focusDurationMinutes, setFocusDurationMinutesState] = useState(25);
   const nextIdRef = useRef(100);
 
   const makeId = (prefix) => {
@@ -71,6 +73,8 @@ export function useDemoWorkspace() {
   const resetDemo = useCallback(() => {
     setSnapshot(createDemoSnapshot());
     setLastDeletedTask(null);
+    setFocusDurationMinutesState(25);
+    setResetEpoch((n) => n + 1);
   }, []);
 
   // --- Tasks Actions ---
@@ -345,7 +349,8 @@ export function useDemoWorkspace() {
   // --- Focus Actions ---
   const setFocusMode = useCallback((modeId) => {
     const mode = FOCUS_MODES[modeId] || FOCUS_MODES.focus;
-    const secs = mode.defaultMinutes * 60;
+    const secs =
+      mode.id === 'focus' ? focusDurationMinutes * 60 : mode.defaultMinutes * 60;
     setSnapshot((prev) => ({
       ...prev,
       focus: {
@@ -357,15 +362,17 @@ export function useDemoWorkspace() {
         endAtMs: null,
       },
     }));
-  }, []);
+  }, [focusDurationMinutes]);
 
   const setFocusDurationMinutes = useCallback((minutes) => {
-    const clamped = Math.max(1, Math.min(180, Number(minutes) || 25));
+    const clamped = Math.max(1, Math.min(240, Number(minutes) || 25));
     const secs = clamped * 60;
+    setFocusDurationMinutesState(clamped);
     setSnapshot((prev) => ({
       ...prev,
       focus: {
         ...prev.focus,
+        mode: 'focus',
         plannedSeconds: secs,
         remainingSeconds: secs,
         status: 'idle',
@@ -458,6 +465,8 @@ export function useDemoWorkspace() {
     ...snapshot,
     derived,
     lastDeletedTask,
+    resetEpoch,
+    focusDurationMinutes,
     resetDemo,
     addTask,
     moveTaskStatus,

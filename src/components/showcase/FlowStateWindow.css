@@ -227,8 +227,9 @@
 
 .fs-nav-btn.is-active {
   color: var(--star-white);
-  background: #14151b;
-  border-color: var(--border-visible);
+  background: #181a22;
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 2px 0 0 var(--star-white);
 }
 
 .fs-nav-btn__label {
@@ -1373,6 +1374,7 @@
   display: grid;
   grid-template-columns: 235px minmax(0, 1fr);
   gap: 0.8rem;
+  align-items: start;
 }
 
 .fs-notes-list-panel {

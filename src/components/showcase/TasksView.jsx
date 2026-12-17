@@ -65,6 +65,15 @@ export function TasksView({ workspace }) {
 
   return (
     <div className="fs-view">
+      <div className="fs-page-header">
+        <div>
+          <h2 className="fs-page-title font-serif">Tasks.</h2>
+          <p className="fs-page-subtitle">
+            Capture work, track urgency, and move cards across workflow stages.
+          </p>
+        </div>
+      </div>
+
       {/* Create Form matching Tasks.jsx */}
       <form className="fs-card fs-task-create" onSubmit={handleCreate}>
         <label htmlFor="demo-new-task" className="sr-only">

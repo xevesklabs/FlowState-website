@@ -125,12 +125,15 @@ test('SSR render verifies interactive windows, download links, docs, roadmap, an
   const showcaseHtml = renderToString(React.createElement(Showcase));
   assert.ok(showcaseHtml.includes('role="tablist"'));
   assert.ok(showcaseHtml.includes('30-Day Productivity Score'));
+  assert.ok(showcaseHtml.includes('1 focus session'));
+  assert.equal(showcaseHtml.includes('1 focus sessions'), false);
   assert.equal(showcaseHtml.includes('/screenshots/'), false);
 
   // Verify each interactive screen renders valid v1 controls directly
   const tasksWindowHtml = renderToString(
     React.createElement(FlowStateWindow, { activeScreen: 'tasks', onScreenChange: () => {} }),
   );
+  assert.ok(tasksWindowHtml.includes('Tasks.'));
   assert.ok(tasksWindowHtml.includes('What needs to be done?'));
   assert.ok(tasksWindowHtml.includes('TO DO'));
   assert.ok(tasksWindowHtml.includes('IN PROGRESS'));
@@ -147,6 +150,7 @@ test('SSR render verifies interactive windows, download links, docs, roadmap, an
     React.createElement(FlowStateWindow, { activeScreen: 'notes', onScreenChange: () => {} }),
   );
   assert.ok(notesWindowHtml.includes('New Note'));
+  assert.ok(notesWindowHtml.includes('Local-First Workflow'));
   assert.ok(notesWindowHtml.includes('CONNECTED TASKS &amp; HABITS'));
 
   const focusWindowHtml = renderToString(

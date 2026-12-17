@@ -24,7 +24,9 @@ export function DashboardView({ workspace, onNavigate }) {
 
   const [selectedDayIndex, setSelectedDayIndex] = useState(29);
 
-  const urgentList = derived.activeTasks.slice(0, 3);
+  const urgentList = [...derived.activeTasks]
+    .sort((a, b) => Number(b.overdue) - Number(a.overdue))
+    .slice(0, 3);
   const activeHabits = derived.activeHabits;
   const completedCount = derived.completedHabitsTodayCount;
   const completionPct =
@@ -232,8 +234,12 @@ export function DashboardView({ workspace, onNavigate }) {
             <span className="fs-muted-tag font-mono">Last 30 days</span>
           </div>
           <div className="fs-heatmap-stats">
-            <span className="fs-pill font-mono">{focus.completedSessions} focus sessions</span>
-            <span className="fs-pill font-mono">{derived.habitCheckInsToday} habit check-ins</span>
+            <span className="fs-pill font-mono">
+              {focus.completedSessions} focus session{focus.completedSessions === 1 ? '' : 's'}
+            </span>
+            <span className="fs-pill font-mono">
+              {derived.habitCheckInsToday} habit check-in{derived.habitCheckInsToday === 1 ? '' : 's'}
+            </span>
             <span className="fs-legend font-mono" aria-hidden="true">
               Less
               <span className="fs-heat-box lvl-0" />

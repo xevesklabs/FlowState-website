@@ -151,7 +151,9 @@ export function FlowStateWindow({ activeScreen, onScreenChange, variant = 'showc
           </div>
         </nav>
 
-        <div className="fs-main-pane">{renderScreen()}</div>
+        <div className="fs-main-pane" key={workspace.resetEpoch}>
+          {renderScreen()}
+        </div>
       </div>
     </div>
   );
