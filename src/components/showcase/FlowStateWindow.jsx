@@ -35,7 +35,6 @@ export function FlowStateWindow({ activeScreen, onScreenChange, variant = 'showc
   const current = activeScreen || 'dashboard';
   const focusActive = workspace.focus.status === 'running' || workspace.focus.status === 'paused';
   const focusTime = formatMmSs(workspace.focus.remainingSeconds);
-  const overdueCount = workspace.derived.overdueTasks.length;
 
   const renderScreen = () => {
     switch (current) {
@@ -55,12 +54,12 @@ export function FlowStateWindow({ activeScreen, onScreenChange, variant = 'showc
 
   return (
     <div
-      className={`fs-window fs-window--${variant} ${overdueCount > 0 ? 'has-overdue' : ''}`}
+      className={`fs-window fs-window--${variant}`}
       data-screen={current}
     >
       {/* Breath Bar Titlebar */}
       <div className="fs-breathbar">
-        <div className="fs-breathbar__left">
+        <nav className="fs-breathbar__left" aria-label="Demo breadcrumb">
           <button
             type="button"
             className="fs-breathbar__logo-btn"
@@ -69,36 +68,25 @@ export function FlowStateWindow({ activeScreen, onScreenChange, variant = 'showc
             title="FlowState v1.0.0"
           >
             <img src="/logo.png" alt="" className="fs-breathbar__logo" width="16" height="16" />
-            {overdueCount > 0 && (
-              <span className="fs-breathbar__urgency-dot" aria-hidden="true" />
-            )}
+            <span>FlowState</span>
           </button>
-          <span className="fs-breathbar__tag font-mono">
+          <span aria-hidden="true">/</span>
+          <span className="fs-breathbar__tag font-mono" aria-current="page">
             {TITLES[current] || 'Dashboard'}
           </span>
-        </div>
+        </nav>
 
-        <button
-          type="button"
-          className={`fs-breathbar__center font-mono ${focusActive ? 'is-focus' : ''}`}
-          onClick={() => onScreenChange('focus')}
-          aria-label={
-            focusActive
-              ? `Focus timer ${focusTime}, open Focus`
-              : 'FlowState v1.0.0 interactive demo, open Focus'
-          }
-        >
-          {focusActive ? (
-            <>
-              <span>{focusTime}</span>
-              <span className="fs-breathbar__state">
-                {workspace.focus.status === 'running' ? 'FOCUS' : 'PAUSED'}
-              </span>
-            </>
-          ) : (
-            <span>FlowState v1.0.0 — Demo</span>
-          )}
-        </button>
+        {focusActive && (
+          <button
+            type="button"
+            className="fs-breathbar__center font-mono"
+            onClick={() => onScreenChange('focus')}
+            aria-label={`Session timer ${focusTime}, open Focus`}
+          >
+            <span>{focusTime}</span>
+            {workspace.focus.status === 'paused' && <span className="fs-breathbar__state">Paused</span>}
+          </button>
+        )}
 
         <div className="fs-breathbar__right">
           <button

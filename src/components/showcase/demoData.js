@@ -144,8 +144,8 @@ export const FOCUS_MODES = {
 export const DEMO_INITIAL_FOCUS = {
   mode: 'focus',
   plannedSeconds: 25 * 60,
-  remainingSeconds: 24 * 60 + 51,
-  status: 'paused', // 'idle' | 'running' | 'paused' | 'completed'
+  remainingSeconds: 25 * 60,
+  status: 'idle', // 'idle' | 'running' | 'paused' | 'completed'
   endAtMs: null,
   chimeEnabled: true,
   linkedTaskId: 'task-2',

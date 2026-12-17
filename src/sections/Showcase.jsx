@@ -9,37 +9,31 @@ const tabs = [
     id: 'dashboard',
     label: 'Dashboard',
     icon: LayoutDashboard,
-    caption: 'Daily Command Center: check off today’s habits, inspect the 30-day activity score, or jump straight into Focus.',
   },
   {
     id: 'tasks',
     label: 'Tasks',
     icon: CheckSquare,
-    caption: 'Three-column Kanban workflow: add tasks, move cards across columns, toggle derived Overdue triage, or search.',
   },
   {
     id: 'notes',
     label: 'Notes',
     icon: FileText,
-    caption: 'Local knowledge workspace: switch between Markdown Write & Preview, add #tags, pin notes, and jump to linked tasks.',
   },
   {
     id: 'habits',
     label: 'Habits',
     icon: Activity,
-    caption: 'Routines & checklists: toggle individual Daily Action Checklist steps, watch streaks & 30-day dots update, or add habits.',
   },
   {
     id: 'focus',
     label: 'Focus',
     icon: Timer,
-    caption: 'Drift-resistant Focus timer: switch modes, adjust duration presets or custom minutes, link a task, and start or pause live.',
   },
 ];
 
 export default function Showcase() {
   const [active, setActive] = useState('dashboard');
-  const activeTab = tabs.find((t) => t.id === active) || tabs[0];
 
   const selectTab = (nextId) => {
     setActive(nextId);
@@ -105,7 +99,6 @@ export default function Showcase() {
               onScreenChange={setActive}
               variant="showcase"
             />
-            <p className="showcase__caption font-mono">{activeTab.caption}</p>
           </div>
         </div>
       </div>

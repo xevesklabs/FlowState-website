@@ -7,6 +7,8 @@ The official product website for **FlowState** — a local-first Windows desktop
 
 ---
 
+Both demo windows show the current screen in the upper-left breadcrumb. Start a Focus session to see its live countdown across tabs. Reset returns the timer to idle.
+
 ## What is FlowState?
 
 FlowState is a zero-latency desktop productivity app. All your tasks, habits, notes, and Focus sessions live entirely on your device using SQLite. No cloud. No subscriptions. No privacy trade-offs.

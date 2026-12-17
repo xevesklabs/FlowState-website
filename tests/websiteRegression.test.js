@@ -159,7 +159,10 @@ test('SSR render verifies interactive windows, download links, docs, roadmap, an
   assert.ok(focusWindowHtml.includes('FOCUS (25M)'));
   assert.ok(focusWindowHtml.includes('SHORT BREAK (5M)'));
   assert.ok(focusWindowHtml.includes('WORKING ON'));
-  assert.ok(focusWindowHtml.includes('Cancel Session'));
+  assert.ok(focusWindowHtml.includes('START'));
+  assert.equal(focusWindowHtml.includes('fs-breathbar__center'), false);
+  assert.equal(showcaseHtml.includes('showcase__caption'), false);
+  assert.match(tasksWindowHtml, /aria-current="page">Tasks<\/span>/);
 
   const downloadHtml = renderToString(React.createElement(Download));
   assert.ok(downloadHtml.includes('/api/downloads/windows'));

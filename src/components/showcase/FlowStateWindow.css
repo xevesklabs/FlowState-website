@@ -31,21 +31,6 @@
   position: relative;
 }
 
-.fs-window.has-overdue .fs-breathbar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(200, 165, 107, 0.75), transparent);
-  animation: breathPulse 4s ease-in-out infinite;
-}
-
-@keyframes breathPulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
-}
 
 .fs-breathbar__left {
   display: flex;
@@ -59,7 +44,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
+  gap: 0.35rem;
+  font-size: 0.72rem;
   height: 24px;
   border-radius: 6px;
   padding: 0;
@@ -77,15 +63,6 @@
   display: block;
 }
 
-.fs-breathbar__urgency-dot {
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #e09f53;
-}
 
 .fs-breathbar__tag {
   font-size: 0.68rem;
@@ -111,7 +88,8 @@
               background-color var(--duration-fast) var(--ease-smooth);
 }
 
-.fs-breathbar__center.is-focus {
+.fs-breathbar__center {
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
   border-color: rgba(255, 255, 255, 0.18);
 }
@@ -128,6 +106,7 @@
 }
 
 .fs-breathbar__right {
+  grid-column: 3;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -332,9 +311,9 @@
 }
 
 .fs-pill--warn {
-  background: rgba(200, 165, 107, 0.16);
-  border-color: rgba(200, 165, 107, 0.4);
-  color: #e6c289;
+  background: rgba(155, 158, 166, 0.16);
+  border-color: rgba(155, 158, 166, 0.4);
+  color: var(--text-secondary);
 }
 
 .fs-muted-tag {
@@ -627,8 +606,8 @@
 .fs-deadline-tag {
   padding: 0.15rem 0.45rem;
   border-radius: 5px;
-  background: rgba(200, 165, 107, 0.14);
-  color: #e4ba7a;
+  background: rgba(155, 158, 166, 0.14);
+  color: var(--text-secondary);
   font-size: 0.64rem;
   white-space: nowrap;
 }
@@ -654,7 +633,7 @@
 }
 
 .fs-priority-dot--high { background: #e06c75; }
-.fs-priority-dot--medium { background: #d19a66; }
+.fs-priority-dot--medium { background: #a6a8b0; }
 .fs-priority-dot--low { background: #8ea997; }
 
 .fs-chevron {
@@ -1782,7 +1761,6 @@
     margin-left: 1.5rem;
   }
 
-  .fs-breathbar__tag,
   .fs-win-controls,
   .fs-habit-dots {
     display: none;
@@ -1799,10 +1777,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fs-window.has-overdue .fs-breathbar::before {
-    animation: none;
-    opacity: 0.75;
-  }
 
   .fs-heat-cell,
   .fs-progress-fill,
@@ -1814,5 +1788,17 @@
   .fs-heat-cell:hover,
   .fs-heat-cell.is-selected {
     transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .fs-breathbar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+  }
+
+  .fs-breathbar__left {
+    gap: 0.25rem;
   }
 }
