@@ -127,6 +127,11 @@ body {
 img, video { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; border: none; background: none; font-family: inherit; }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--starlight);
+  outline-offset: 2px;
+}
 ul, ol { list-style: none; }
 
 /* ─── Typography Utilities ──────────────────────────────── */

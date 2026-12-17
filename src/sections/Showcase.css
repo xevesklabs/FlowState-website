@@ -132,3 +132,19 @@
               visibility 0s linear 0s;
 }
 
+.showcase__screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.showcase__caption {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: var(--bg-raised);
+  border-top: 1px solid var(--border-dim);
+  text-align: center;
+  line-height: 1.5;
+}
+

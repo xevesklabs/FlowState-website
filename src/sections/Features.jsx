@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, CheckSquare, FileText,
-  Timer, Activity, Search
+  Timer, Activity, Command
 } from 'lucide-react';
 import './Features.css';
 
@@ -9,31 +9,31 @@ const features = [
     icon: LayoutDashboard,
     label: 'Dashboard',
     title: 'Command center for your day.',
-    desc: 'A 30-day productivity heatmap, urgent task triage, and a daily habit launchpad — all in one unified view.',
+    desc: 'Urgency Triage with live countdowns, a Daily Launchpad for today’s scheduled habits, and a 30-day Productivity Score heatmap.',
     accent: 'primary',
-    size: 'wide',   // spans 2 columns
+    size: 'wide',
   },
   {
     icon: CheckSquare,
     label: 'Smart Tasks',
     title: 'Kanban that gets out of your way.',
-    desc: 'Three-state workflow — To Do, In Progress, Done. Priority badges and deadline countdowns.',
+    desc: 'Three-column workflow — To Do, In Progress, Done — with drag-and-drop, keyboard controls, descriptions, and derived overdue triage.',
     accent: 'violet',
     size: 'normal',
   },
   {
     icon: Timer,
     label: 'Focus',
-    title: 'Deep work, engineered.',
-    desc: 'Custom focus intervals with short and long breaks. Drift-proof countdown.',
+    title: 'Deep work, built to recover.',
+    desc: 'Custom 1–240 minute Focus blocks, manual breaks, task linking, session history, and restart timer recovery.',
     accent: 'primary',
     size: 'normal',
   },
   {
     icon: FileText,
-    label: 'Notes',
-    title: 'A knowledge base that lives locally.',
-    desc: 'Split-pane rich text editor. Pin important notes, auto-save, and never lose a thought.',
+    label: 'Notes & Links',
+    title: 'A knowledge workspace on disk.',
+    desc: 'Markdown Write and Preview editor with #tags, buffered local autosave, and bidirectional links across Tasks, Habits, and Notes.',
     accent: 'cyan',
     size: 'normal',
   },
@@ -41,15 +41,15 @@ const features = [
     icon: Activity,
     label: 'Habits',
     title: 'Build consistency, visually.',
-    desc: '30-day contribution heatmap for every habit. One-click logging with timezone-safe tracking.',
+    desc: 'Daily, weekday, weekend, or custom schedules with reusable action checklists, rest-day streak protection, and 30-day heatmaps.',
     accent: 'violet',
     size: 'normal',
   },
   {
-    icon: Search,
-    label: 'Instant Search',
-    title: 'Find anything, instantly.',
-    desc: 'Client-side filtering across all your tasks in real time. No loading. No server.',
+    icon: Command,
+    label: 'Themes & Breath Bar',
+    title: 'Navigate with Ctrl+K.',
+    desc: 'Six built-in themes plus custom palettes, interchangeable Sidebar or Topbar layouts, and a subtle overdue-aware Breath Bar.',
     accent: 'primary',
     size: 'normal',
   },
@@ -61,8 +61,8 @@ export default function Features() {
       <div className="container">
         <div className="features__header reveal">
           <h2 className="section-heading">
-            Everything a developer needs.<br />
-            <span className="features__heading-secondary">Nothing you don't.</span>
+            Everything focused work needs.<br />
+            <span className="features__heading-secondary">Nothing you don&apos;t.</span>
           </h2>
         </div>
 

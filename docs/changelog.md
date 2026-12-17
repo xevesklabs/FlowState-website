@@ -7,7 +7,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- **Public Docs, Roadmap & Feedback Pages (`src/pages/DocsPage.jsx`, `RoadmapPage.jsx`, `FeedbackPage.jsx`, `src/data/docsContent.js`, `vercel.json`):** Added client-side routes (`/docs`, `/docs/:topic`, `/roadmap`, `/feedback`) with Vercel SPA rewrite fallback covering overview, module guides, Windows setup + SmartScreen, SQLite/telemetry/backup privacy guarantees, signed updates/troubleshooting, `v1.0.0` changelog, post-1.0 stability roadmap, and public `FlowState-Releases` issue-reporting links.
+- **Genuine v1.0.0 Desktop Screenshots (`public/screenshots/`):** Replaced pure-CSS mockup replicas with screenshots captured from the released `FlowState v1.0.0` UI across Dashboard, Tasks, Notes, Habits, and Focus.
+
 ### Changed
+- **Product Positioning & Download Links (`Hero.jsx`, `Stats.jsx`, `Features.jsx`, `Philosophy.jsx`, `Showcase.jsx`, `Download.jsx`, `Footer.jsx`, `index.html`):** Updated copy and links to reflect Windows x64 `v1.0.0` (`.exe` and `.msi` assets on `FlowState-Releases`), removed outdated `Open Source` / `100% Offline` / `v2` claims, and disclosed optional `app_open` telemetry with built-in Settings opt-out.
+
+---
+
+### Previous Website Alignment
 - **Focus Product Alignment:** Renamed `PomodoroMockup.jsx` / `PomodoroMockup.css` to `FocusMockup.jsx` / `FocusMockup.css` and aligned active copy in `DashboardMockup.jsx`, `Features.jsx`, `Showcase.jsx`, `README.md`, and `docs/architecture.md` with FlowState's **Focus** and local **SQLite** terminology.
 
 ---
@@ -52,7 +61,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **NotesMockup Component:** CSS-drawn Notes screen with sidebar note list (pin badge, active state), rich-text editor panel with heading/paragraph/bullet styles, and a blinking green cursor.
 - **PomodoroMockup Component:** SVG circular progress ring at 72% with green drop-shadow glow, mode tab strip (Focus / Short Break / Long Break), pause and reset controls, daily stats row (sessions, focused time, streak).
 - **Showcase Section:** Tab switcher (Dashboard / Tasks / Notes / Pomodoro) connected to a glassmorphism app frame with window chrome. Active tab connects visually to the frame border. Each screen swaps in with a 250ms fade-in animation. Horizontally scrollable on mobile.
-- **Download Section:** Centred layout with a green radial background glow, oversized download button with glow shadow, live download counter (gracefully hidden when API is offline), platform pills (Windows active, macOS/Linux/iOS/Android tagged v2), and a reassurance strip (Local Data · No Account · Free Forever · Open Source).
+- **Download Section:** Centred layout with a green radial background glow, oversized download button with glow shadow, live download counter (gracefully hidden when API is offline), platform pills, and a reassurance strip (later updated in v1.0.0 to remove unverified open-source phrasing while the desktop source repository remains private).
 - **useDownloadCount Hook:** Async hook fetching `/api/stats` from flowstate-api for the total download count. Silently fails so the UI degrades gracefully when the API is offline.
 ### Fixed
 - **Download icon naming conflict:** Renamed Lucide `Download` import to `DownloadIcon` in `Download.jsx` to prevent collision with the component's own name, which caused a parse error during build.

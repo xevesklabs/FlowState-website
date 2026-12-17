@@ -1,16 +1,16 @@
-import { Shield, Zap, WifiOff, Lock } from 'lucide-react';
+import { Shield, Zap, Database, RefreshCw } from 'lucide-react';
 import './Stats.css';
 
 const stats = [
-  { icon: WifiOff,  label: '100% Offline',        desc: 'Works without internet' },
-  { icon: Zap,      label: 'Zero Latency',         desc: 'No server round-trips' },
-  { icon: Shield,   label: 'Private by Design',    desc: 'Your data never leaves your device' },
-  { icon: Lock,     label: 'No Subscriptions',     desc: 'Free forever, no account needed' },
+  { icon: Database,  label: 'Local SQLite Storage', desc: 'Your workspace stays on your device' },
+  { icon: Zap,       label: 'Zero Cloud Latency',   desc: 'Instant reads without server round-trips' },
+  { icon: Shield,    label: 'Privacy Controlled',   desc: 'Optional launch ping with 1-click opt-out' },
+  { icon: RefreshCw, label: 'Signed v1.0 Updates',  desc: 'Free desktop app with JSON backups' },
 ];
 
 export default function Stats() {
   return (
-    <section className="stats" aria-label="Key stats">
+    <section className="stats" aria-label="Key capabilities">
       <hr className="divider" />
       <div className="container stats__inner">
         {stats.map(({ icon: Icon, label, desc }, i) => (

@@ -1,33 +1,35 @@
 import { useState } from 'react';
-import { Monitor, Apple, Terminal, Smartphone, ArrowRight } from 'lucide-react';
+import { Monitor, BookOpen, Compass, MessageSquare } from 'lucide-react';
 import { endpoints } from '../lib/api.js';
+import { MSI_DOWNLOAD_URL, RELEASE_TAG_URL, RELEASE_VERSION } from '../lib/release.js';
+import { navigate } from '../lib/router.js';
 import { useDownloadCount } from '../hooks/useDownloadCount.js';
 import './Download.css';
 
-const platforms = [
+const resourceCards = [
   {
     icon: Monitor,
-    label: 'Windows',
-    tag: 'Available now',
-    available: true,
+    label: 'Windows 10 / 11 (x64)',
+    tag: `v${RELEASE_VERSION} available now · .exe & .msi`,
+    href: null,
   },
   {
-    icon: Apple,
-    label: 'macOS',
-    tag: 'Coming in v2',
-    available: false,
+    icon: BookOpen,
+    label: 'Documentation & Setup',
+    tag: 'Features, backups, privacy & SmartScreen',
+    href: '/docs',
   },
   {
-    icon: Terminal,
-    label: 'Linux',
-    tag: 'Coming in v2',
-    available: false,
+    icon: Compass,
+    label: 'Public Roadmap',
+    tag: 'Post-1.0 stability & feedback priorities',
+    href: '/roadmap',
   },
   {
-    icon: Smartphone,
-    label: 'Mobile',
-    tag: 'Coming later',
-    available: false,
+    icon: MessageSquare,
+    label: 'Feedback & Bug Reports',
+    tag: 'Report bugs or suggestions publicly',
+    href: '/feedback',
   },
 ];
 
@@ -40,7 +42,6 @@ export default function Download() {
       <div className="download__glow" aria-hidden="true" />
 
       <div className="container download__inner">
-        
         <h2 className="download__heading font-serif reveal">
           Ready to get in the <span className="download__heading-secondary">flow?</span>
         </h2>
@@ -49,68 +50,105 @@ export default function Download() {
           {/* Product Card */}
           <div className="download__card">
             <div className="download__card-header font-mono">
-              FLOWSTATE.EXE
+              FLOWSTATE v{RELEASE_VERSION} · WINDOWS X64
             </div>
-            
+
             <div className="download__card-body">
-              <p className="download__card-desc">Windows desktop productivity app</p>
-              
+              <p className="download__card-desc">
+                Windows desktop productivity workspace
+              </p>
+
               <ul className="download__features">
-                <li><span className="check">✓</span> Local-first</li>
-                <li><span className="check">✓</span> No account</li>
-                <li><span className="check">✓</span> Open source</li>
-                <li><span className="check">✓</span> Free</li>
+                <li><span className="check">✓</span> Local SQLite storage + JSON backups</li>
+                <li><span className="check">✓</span> No account or subscription</li>
+                <li><span className="check">✓</span> Telemetry opt-out in Settings</li>
+                <li><span className="check">✓</span> Free signed in-app updates</li>
               </ul>
-              
+
               <a
                 href={endpoints.downloadWindows}
                 className="btn btn-primary download__cta"
                 onMouseEnter={() => setHover(true)}
                 onMouseLeave={() => setHover(false)}
-                aria-label="Download FlowState"
+                aria-label={`Download FlowState v${RELEASE_VERSION} Windows installer`}
               >
                 <span className="cta-icon">✦</span>
                 <span className="cta-text" style={{ marginLeft: '8px' }}>
-                  {hover ? 'Enter FlowState' : 'Download FlowState'}
+                  {hover ? 'Download Windows (.exe)' : `Download FlowState v${RELEASE_VERSION}`}
                 </span>
               </a>
+
+              <div className="download__alt-links font-mono">
+                <a href={MSI_DOWNLOAD_URL} className="download__alt-link">
+                  Download .msi
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={RELEASE_TAG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="download__alt-link"
+                >
+                  Release Assets
+                </a>
+              </div>
 
               {count !== null && (
                 <p className="download__count font-mono">
                   {count.toLocaleString()} downloads
                 </p>
               )}
-              
-              <a
-                href="https://github.com/xevesklabs/FlowState-Releases"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="download__source-link"
-              >
-                GitHub releases
-              </a>
+
+              <p className="download__smartscreen">
+                Unsigned Windows v1.0.0 installer — if SmartScreen prompts, select{' '}
+                <strong>More info → Run anyway</strong>.{' '}
+                <a
+                  href="/docs/installation"
+                  className="download__inline-link"
+                  onClick={(e) => navigate('/docs/installation', e)}
+                >
+                  Install guide
+                </a>
+              </p>
             </div>
           </div>
 
-          {/* Platforms List */}
+          {/* Resources & Platform Panel */}
           <div className="download__platforms">
-            {platforms.map(({ icon: Icon, label, tag, available }) => (
-              <div 
-                key={label} 
-                className={`platform-item ${available ? 'platform-item--active' : 'platform-item--disabled'}`}
-              >
-                <div className="platform-item__icon">
-                  <Icon size={18} strokeWidth={1.5} />
-                </div>
-                <div className="platform-item__text">
-                  <span className="platform-item__label">{label}</span>
-                  <span className="platform-item__tag font-mono">{tag}</span>
-                </div>
-              </div>
-            ))}
+            {resourceCards.map(({ icon: Icon, label, tag, href }) => {
+              const content = (
+                <>
+                  <div className="platform-item__icon">
+                    <Icon size={18} strokeWidth={1.5} />
+                  </div>
+                  <div className="platform-item__text">
+                    <span className="platform-item__label">{label}</span>
+                    <span className="platform-item__tag font-mono">{tag}</span>
+                  </div>
+                </>
+              );
+
+              if (!href) {
+                return (
+                  <div key={label} className="platform-item platform-item--active">
+                    {content}
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={(e) => navigate(href, e)}
+                  className="platform-item platform-item--link"
+                >
+                  {content}
+                </a>
+              );
+            })}
           </div>
         </div>
-
       </div>
     </section>
   );

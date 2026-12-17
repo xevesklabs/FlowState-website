@@ -1,11 +1,20 @@
 import { useState, useEffect } from 'react';
-import { Download } from 'lucide-react';
 import { endpoints } from '../lib/api.js';
+import { navigate, useLocationState } from '../lib/router.js';
 import './Navbar.css';
+
+const navLinks = [
+  { label: 'Features', href: '/#features', match: null },
+  { label: 'Showcase', href: '/#showcase', match: null },
+  { label: 'Docs', href: '/docs', match: '/docs' },
+  { label: 'Roadmap', href: '/roadmap', match: '/roadmap' },
+  { label: 'Feedback', href: '/feedback', match: '/feedback' },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocationState();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -13,36 +22,54 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'Features', href: '#features' },
-    { label: 'Showcase', href: '#showcase' },
-  ];
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  const isRouteActive = (match) => {
+    if (!match) return false;
+    return pathname === match || pathname.startsWith(`${match}/`);
+  };
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__inner container">
         {/* Logo */}
-        <a href="/" className="navbar__logo" aria-label="FlowState home">
+        <a
+          href="/"
+          className="navbar__logo"
+          aria-label="FlowState home"
+          onClick={(e) => navigate('/', e)}
+        >
           <img src="/logo.png" alt="FlowState Icon" className="navbar__logo-icon" />
           <span className="navbar__logo-text">Flow<span className="navbar__logo-accent">State.</span></span>
         </a>
 
         {/* Desktop nav links */}
         <nav className="navbar__links" aria-label="Main navigation">
-          {navLinks.map(({ label, href }) => (
-            <a key={label} href={href} className="navbar__link">
-              {label}
-            </a>
-          ))}
+          {navLinks.map(({ label, href, match }) => {
+            const active = isRouteActive(match);
+            return (
+              <a
+                key={label}
+                href={href}
+                className={`navbar__link ${active ? 'navbar__link--active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+                onClick={(e) => navigate(href, e)}
+              >
+                {label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* CTA */}
         <a
           href={endpoints.downloadWindows}
           className="btn btn-primary navbar__cta"
-          aria-label="Download FlowState for Windows"
+          aria-label="Download FlowState v1.0.0 for Windows"
         >
-          ✦ Download
+          ✦ Download v1.0
         </a>
 
         {/* Mobile hamburger */}
@@ -59,16 +86,23 @@ export default function Navbar() {
       {/* Mobile drawer */}
       {menuOpen && (
         <div className="navbar__mobile-menu">
-          {navLinks.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              className="navbar__mobile-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              {label}
-            </a>
-          ))}
+          {navLinks.map(({ label, href, match }) => {
+            const active = isRouteActive(match);
+            return (
+              <a
+                key={label}
+                href={href}
+                className={`navbar__mobile-link ${active ? 'navbar__mobile-link--active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+                onClick={(e) => {
+                  setMenuOpen(false);
+                  navigate(href, e);
+                }}
+              >
+                {label}
+              </a>
+            );
+          })}
           <a
             href={endpoints.downloadWindows}
             className="btn btn-primary"

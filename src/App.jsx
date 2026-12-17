@@ -7,9 +7,13 @@ import Features from './sections/Features.jsx';
 import Philosophy from './sections/Philosophy.jsx';
 import Showcase from './sections/Showcase.jsx';
 import Download from './sections/Download.jsx';
+import DocsPage from './pages/DocsPage.jsx';
+import RoadmapPage from './pages/RoadmapPage.jsx';
+import FeedbackPage from './pages/FeedbackPage.jsx';
 import Starfield from './components/Starfield.jsx';
+import { useLocationState } from './lib/router.js';
 
-function useScrollReveal() {
+function useScrollReveal(routeKey) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -20,14 +24,14 @@ function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -50px 0px' },
     );
 
-    const targets = document.querySelectorAll('.reveal');
+    const targets = document.querySelectorAll('.reveal:not(.visible)');
     targets.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
+  }, [routeKey]);
 }
 
 function CursorAtmosphere() {
@@ -69,7 +73,39 @@ function CursorAtmosphere() {
 }
 
 export default function App() {
-  useScrollReveal();
+  const { pathname, hash } = useLocationState();
+  useScrollReveal(pathname);
+
+  useEffect(() => {
+    if (pathname === '/' && hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth' }));
+      }
+    }
+  }, [pathname, hash]);
+
+  let page = (
+    <>
+      <Hero />
+      <Stats />
+      <Features />
+      <Philosophy />
+      <Showcase />
+      <Download />
+    </>
+  );
+
+  if (pathname === '/docs') {
+    page = <DocsPage slug="overview" />;
+  } else if (pathname.startsWith('/docs/')) {
+    const slug = pathname.slice('/docs/'.length);
+    page = <DocsPage slug={slug} />;
+  } else if (pathname === '/roadmap') {
+    page = <RoadmapPage />;
+  } else if (pathname === '/feedback') {
+    page = <FeedbackPage />;
+  }
 
   return (
     <>
@@ -79,14 +115,7 @@ export default function App() {
 
       <Navbar />
 
-      <main>
-        <Hero />
-        <Stats />
-        <Features />
-        <Philosophy />
-        <Showcase />
-        <Download />
-      </main>
+      <main>{page}</main>
 
       <Footer />
     </>

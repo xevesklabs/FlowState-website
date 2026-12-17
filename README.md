@@ -1,6 +1,6 @@
 # FlowState Website
 
-The official marketing site for **FlowState** — an offline-first, local-first productivity suite for developers.
+The official product website for **FlowState** — a local-first Windows desktop productivity suite combining Tasks, Habits, Notes, Focus Sessions, and Backup & Restore.
 
 **Live:** [flowstate.xevesk.com](https://flowstate.xevesk.com)  
 **Releases:** [github.com/xevesklabs/FlowState-Releases](https://github.com/xevesklabs/FlowState-Releases)
@@ -11,7 +11,7 @@ The official marketing site for **FlowState** — an offline-first, local-first 
 
 FlowState is a zero-latency desktop productivity app. All your tasks, habits, notes, and Focus sessions live entirely on your device using SQLite. No cloud. No subscriptions. No privacy trade-offs.
 
-This repository is the **marketing website** — a React + Vite single-page app styled in the Starlight monochrome aesthetic that showcases pure-CSS visual replicas of the desktop screens and links to installer downloads via `flowstate-api`. *(Interactive mockups are visual website showcases and do not execute live desktop database operations.)*
+This repository is the **product website** — a React + Vite single-page app styled in the Starlight monochrome aesthetic that showcases genuine v1.0.0 desktop screenshots, public documentation, a near-term public roadmap, issue/feedback links to `FlowState-Releases`, and Windows installer downloads.
 
 ---
 
@@ -43,34 +43,41 @@ flowstate-website/
 │   ├── architecture.md               # Technical architecture reference
 │   └── changelog.md                  # Full feature history
 ├── public/
+│   ├── screenshots/                  # Genuine v1.0.0 desktop screenshots (synthetic demo data)
 │   ├── logo.png                      # FlowState navbar & favicon icon
 │   ├── favicon.jpg                   # Legacy favicon asset
 │   ├── icons.svg
 │   ├── robots.txt
 │   └── sitemap.xml
+├── vercel.json                       # SPA fallback rewrite for subpage routes
 └── src/
     ├── main.jsx                      # React root
-    ├── App.jsx                       # Layout, Starfield, cursor atmosphere, scroll-reveal
+    ├── App.jsx                       # Route shell, Starfield, cursor atmosphere, scroll-reveal
     ├── index.css                     # Starlight design tokens + global styles
+    ├── data/
+    │   └── docsContent.js            # Public v1.0.0 documentation topics
     ├── lib/
-    │   └── api.js                    # API base URL + endpoint map
+    │   ├── api.js                    # API base URL + endpoint map
+    │   ├── release.js                # Canonical v1.0.0 download, release, and issue URLs
+    │   └── router.js                 # Lightweight History API SPA router helpers
     ├── hooks/
     │   └── useDownloadCount.js       # Live download count from flowstate-api
+    ├── pages/
+    │   ├── Subpages.css              # Shared styling for Docs, Roadmap, and Feedback pages
+    │   ├── DocsPage.jsx              # Public documentation (/docs, /docs/:topic)
+    │   ├── RoadmapPage.jsx           # Limited near-term public roadmap (/roadmap)
+    │   └── FeedbackPage.jsx          # Bug report and feature request routing (/feedback)
     ├── components/
-    │   ├── Navbar.jsx / .css         # Sticky glassmorphism top navbar
-    │   ├── Footer.jsx / .css         # Brand column, nav links
-    │   ├── Starfield.jsx             # Animated HTML5 Canvas starfield backdrop
-    │   ├── DashboardMockup.jsx / .css# Interactive multi-tab Dashboard screen replica
-    │   ├── KanbanMockup.jsx / .css   # CSS Kanban board replica (supports hideChrome)
-    │   ├── NotesMockup.jsx / .css    # CSS Notes screen replica
-    │   └── FocusMockup.jsx / .css    # CSS Focus timer replica
+    │   ├── Navbar.jsx / .css         # Sticky glassmorphism top navbar with SPA links
+    │   ├── Footer.jsx / .css         # Brand column, nav links, release & docs links
+    │   └── Starfield.jsx             # Animated HTML5 Canvas starfield backdrop
     └── sections/
-        ├── Hero.jsx / .css           # Above-the-fold hero with interactive DashboardMockup
+        ├── Hero.jsx / .css           # Above-the-fold hero with genuine Dashboard v1.0.0 screenshot
         ├── Stats.jsx / .css          # 4-item horizontal trust bar
         ├── Features.jsx / .css       # Asymmetric bento feature grid
-        ├── Philosophy.jsx / .css     # Local-first architecture manifesto
-        ├── Showcase.jsx / .css       # Tab switcher + consistent-height app frame
-        └── Download.jsx / .css       # FLOWSTATE.EXE card, download CTA & OS list
+        ├── Philosophy.jsx / .css     # Local-first architecture & privacy disclosure
+        ├── Showcase.jsx / .css       # Tab switcher displaying genuine v1.0.0 module screenshots
+        └── Download.jsx / .css       # Windows v1.0.0 (.exe / .msi) download card & resources
 ```
 
 ---
@@ -116,17 +123,20 @@ npm run preview   # Preview the production build locally
 
 ---
 
-## Page Sections
+## Page Sections & Routes
 
-| Section | Description |
+| Section / Route | Description |
 |---|---|
-| **Navbar** | Sticky top bar with FlowState icon + wordmark, nav links, and Download CTA |
-| **Hero** | Editorial headline, dual CTA pair, trust strip, and interactive `DashboardMockup` window |
-| **Stats** | 4-item trust bar: Offline · Zero Latency · Private · Free |
-| **Features** | Asymmetric bento grid showcasing all 6 app modules |
-| **Philosophy** | Local-first manifesto explaining zero-cloud on-device data flow |
-| **Showcase** | Tab switcher (Dashboard / Tasks / Notes / Focus) with interactive sidebar & locked Dashboard height |
-| **Download** | `FLOWSTATE.EXE` card, live download count, and OS availability list |
+| **Navbar** | Sticky top bar with FlowState icon + wordmark, section & subpage links (`Features`, `Docs`, `Roadmap`, `Feedback`), and Download CTA |
+| **Hero** | Editorial headline, dual CTA pair, trust strip, and genuine v1.0.0 `Dashboard` screenshot |
+| **Stats** | 4-item trust bar: Local-First · Instant UI · Private · Free for Windows |
+| **Features** | Asymmetric bento grid showcasing Tasks, Habits, Notes, Focus, Themes, and Backup & Restore |
+| **Philosophy** | Local-first privacy posture explaining on-device SQLite storage and optional launch telemetry opt-out |
+| **Showcase** | Interactive tab switcher displaying genuine v1.0.0 screenshots for Dashboard, Tasks, Notes, Habits, and Focus |
+| **Download** | Windows v1.0.0 `.exe` and `.msi` downloads, SmartScreen guidance, live download count, and Docs/Roadmap/Feedback resource cards |
+| **Docs (`/docs`)** | Public v1.0.0 guides: Overview, Features, Installation, Data Storage & Privacy, Updates & Troubleshooting, Changelog |
+| **Roadmap (`/roadmap`)** | Limited public focus areas: stability, bug fixes, usability refinements, and user-feedback-driven improvements |
+| **Feedback (`/feedback`)** | Issue reporting and feedback channels routing to public `FlowState-Releases` issues |
 | **Footer** | Brand wordmark, tagline, and quick navigation links |
 
 ---
@@ -154,7 +164,7 @@ The API increments the MongoDB download counter, then redirects the user to the 
 
 The live download count widget calls `GET /api/stats` to aggregate total downloads. It silently hides itself if the API is unreachable, ensuring the marketing site degrades gracefully.
 
-User productivity data (tasks, habits, notes) **never** touches this website or API — it stays entirely on the user's device inside the desktop app.
+User productivity data (tasks, habits, notes, focus sessions) stays locally on the user's device inside the desktop app. The desktop app sends optional anonymous launch pings (`app_open`) when telemetry is enabled in Settings, which can be toggled off at any time.
 
 ---
 

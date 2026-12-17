@@ -28,36 +28,23 @@ index.html → src/main.jsx → src/App.jsx
 
 ## Component Tree
 
-```
-App.jsx
+```text
+App.jsx (History API routing via src/lib/router.js + vercel.json SPA rewrites)
 ├── <div class="grain-overlay" />        Fixed subtle noise texture (opacity 0.025, pointer-events: none)
 ├── CursorAtmosphere                     Smooth rAF cursor radial light (respects prefers-reduced-motion)
 ├── Starfield                            HTML5 Canvas twinkling star backdrop
 ├── Navbar                               Sticky scroll-aware glassmorphism top bar with /logo.png
 ├── main
-│   ├── Hero                             Above-the-fold hero with interactive DashboardMockup + 3D tilt
-│   ├── Stats                            4-item horizontal trust bar
-│   ├── Features                         Asymmetric 3-column bento grid
-│   ├── Philosophy                       Local-first, zero-cloud data flow manifesto
-│   ├── Showcase                         Tab switcher + CSS Grid app screen mockup viewer
-│   └── Download                         FLOWSTATE.EXE card, download CTA, live count & OS pills
-└── Footer                               Brand wordmark, tagline, navigation links
+│   ├── /                                Landing page (Hero, Stats, Features, Philosophy, Showcase, Download)
+│   ├── /docs & /docs/:topic             DocsPage + src/data/docsContent.js (6 verified v1.0.0 user guides)
+│   ├── /roadmap                         RoadmapPage (post-1.0 stability, bug fixes, usability, feedback)
+│   └── /feedback                        FeedbackPage (bug/suggestion/feedback links to FlowState-Releases Issues)
+└── Footer                               Brand wordmark, accurate local-first tagline, navigation links
 ```
 
 ---
 
-> Note: On-screen mockup components (`DashboardMockup`, `KanbanMockup`, `NotesMockup`, `FocusMockup`) are **visual CSS replicas** built for marketing preview on the web and do not connect to SQLite or Tauri IPC commands.
-
----
-
-## Pure-CSS Mockup Components
-
-| Component | Renders | Key Details |
-|---|---|---|
-| `DashboardMockup` | Interactive app shell | Sidebar nav (`Dashboard`, `Tasks`, `Focus`, `Notes`), 30-day monochrome heatmap, urgent tasks with `OVR` badges, habit checklist, and CSS Grid `.dash-content-pane` layering that locks the window to Dashboard height across all sidebar tabs |
-| `KanbanMockup` | 3-column Kanban board | Task columns (`TO DO`, `IN PROGRESS`, `DONE`), priority/deadline badges, and `hideChrome` prop when embedded inside `Hero` or `Showcase` |
-| `NotesMockup` | Split-pane notes | Sidebar list with `PIN` badge, rich-text editor, blinking cursor |
-| `FocusMockup` | Focus timer | SVG circular progress ring (72%), mode tabs, controls, daily stats row |
+> Note: `Hero` and `Showcase` display static screenshots (`public/screenshots/*.png`) captured from `FlowState v1.0.0` using isolated synthetic demo data, keeping the website decoupled from the desktop SQLite runtime.
 
 ---
 
@@ -117,9 +104,8 @@ All design tokens are CSS custom properties in `src/index.css`:
 ## State Management & Sizing
 
 - No global state library; all state uses local React `useState` / `useEffect`.
-- **`Hero.jsx`:** Holds `activeTab` (`'Dashboard'` by default) and passes `activeTab` + `onTabChange` to `DashboardMockup` so sidebar clicks update the centered window title (`FlowState - {activeTab}`).
-- **`Showcase.jsx`:** Tracks both the top tab (`active`) and the embedded Dashboard sidebar tab (`dashTab`), updating the window chrome (`FlowState — {windowTitle}`) and resetting `dashTab` to `'Dashboard'` when re-selecting the Dashboard tab.
-- **Consistent Window Height:** Both `.showcase__screens` (`Showcase.css`) and `.dash-content-pane` (`DashboardMockup.css`) use CSS Grid `grid-area: 1 / 1` layering instead of hardcoded pixel heights or scrollbars, keeping every tab matched to the full height of the Dashboard screen without clipping or trailing gaps.
+- **`App.jsx`:** Syncs History API pathname state (`src/lib/router.js`) and re-runs `useScrollReveal(pathname)` so `.reveal` blocks on subpages animate into view cleanly on route navigation.
+- **`Showcase.jsx`:** Tracks the active screenshot tab (`Dashboard`, `Tasks`, `Notes`, `Habits`, `Focus`) across genuine `v1.0.0` desktop captures.
 - **`useDownloadCount`:** The sole network hook (`GET /api/stats`), failing silently when the API is unavailable.
 
 ---
@@ -129,7 +115,11 @@ All design tokens are CSS custom properties in `src/index.css`:
 `src/lib/api.js` centralises all endpoint URLs:
 
 ```js
-export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+export const API_BASE =
+  (import.meta.env.VITE_API_URL || '').trim() ||
+  (import.meta.env.PROD
+    ? 'https://flowstate-api-x8bf.onrender.com'
+    : 'http://localhost:5000');
 
 export const endpoints = {
   downloadWindows: `${API_BASE}/api/downloads/windows`,
@@ -141,7 +131,7 @@ export const endpoints = {
 ```
 
 - Local development clones default safely to `http://localhost:5000` unless overridden in `.env`.
-- Production deployments on Vercel read `VITE_API_URL` from Vercel Environment Variables.
+- Production builds default to `https://flowstate-api-x8bf.onrender.com` unless `VITE_API_URL` is set in Vercel Environment Variables.
 
 ---
 
@@ -158,7 +148,7 @@ export const endpoints = {
 
 ## Current Known Limitations
 
-* **Testing & Linting:** `package.json` defines `dev`, `build`, and `preview`; automated DOM tests, ESLint, and Lighthouse CI checks are not configured in this repository yet.
-* **Mockup Mobile Responsiveness (`WEB-05`):** Pure-CSS mockup components currently target desktop widths cleanly and have not yet undergone a mobile-width (`375px`) breakpoint adaptation pass.
+* **Testing & Linting:** `package.json` defines `dev`, `build`, and `preview`; automated tests and ESLint are not yet configured in this repository.
+* **Interactive Showcase:** `Hero` and `Showcase` currently display static `v1.0.0` screenshots (`public/screenshots/*.png`) rather than live interactive component previews.
 
 *Rule: Never commit `.env`. Always use `.env.example` as the committed template.*

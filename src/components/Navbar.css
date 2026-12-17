@@ -66,7 +66,8 @@
   border-radius: 4px;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
-.navbar__link:hover {
+.navbar__link:hover,
+.navbar__link--active {
   color: var(--text-primary);
   background-color: var(--bg-raised);
 }
@@ -114,7 +115,8 @@
   border-bottom: 1px solid var(--border-dim);
   transition: color 0.2s ease;
 }
-.navbar__mobile-link:hover { color: var(--text-primary); }
+.navbar__mobile-link:hover,
+.navbar__mobile-link--active { color: var(--text-primary); }
 
 @media (max-width: 768px) {
   .navbar__links,

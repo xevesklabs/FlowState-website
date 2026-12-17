@@ -149,6 +149,13 @@
   position: relative;
   height: auto;
   overflow: hidden;
+  background: #050507;
+}
+
+.hero__screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @media (max-width: 768px) {
