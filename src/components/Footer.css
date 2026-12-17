@@ -18,6 +18,11 @@
   gap: 0.5rem;
 }
 
+.footer__logo img {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
 .footer__logo {
   font-size: 1.5rem;
   font-weight: 600;

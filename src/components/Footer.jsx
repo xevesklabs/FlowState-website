@@ -32,6 +32,7 @@ export default function Footer() {
             className="footer__logo font-serif"
             onClick={(e) => navigate('/', e)}
           >
+            <img src="/logo.png" alt="" width="18" height="27" />
             Flow<span style={{ color: 'var(--accent-primary)', fontStyle: 'italic' }}>State.</span>
           </a>
           <p className="footer__tagline">

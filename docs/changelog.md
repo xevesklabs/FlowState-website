@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+- Updated the navbar, footer, interactive previews, and browser favicon to use the new FlowState star.
+
 ### Added
 - **Regression Suite & Repository Lint Script (`tests/websiteRegression.test.js`, `scripts/lint.mjs`, `package.json`):** Added automated release-URL safety assertions, interactive demo snapshot/habit helper tests, `vercel.json`/`sitemap.xml` route parity verification, full React SSR render coverage across `/` (Hero/Showcase/Download/Footer) and subpages (`/docs`, `/roadmap`, `/feedback`), plus `npm run lint` (`scripts/lint.mjs`) validating JSON, JS, JSX syntax, asset paths, and public disclosure rules.
 - **Installer Click Tracking (`src/lib/analytics.js`, `Hero.jsx`, `Navbar.jsx`, `Download.jsx`, `DocsPage.jsx`):** Added explicit click instrumentation (`web_installer_click:<format>:<placement>`) across `.exe` and `.msi` installer links using non-blocking `sendBeacon` / `keepalive` fetch with 1-second duplicate-click coalescing, single-event delivery verification, and guaranteed download fallback if analytics fails or is blocked.

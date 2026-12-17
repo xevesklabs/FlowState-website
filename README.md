@@ -45,8 +45,10 @@ flowstate-website/
 │   ├── architecture.md               # Technical architecture reference
 │   └── changelog.md                  # Full feature history
 ├── public/
-│   ├── logo.png                      # FlowState navbar & favicon icon
-│   ├── favicon.jpg                   # Legacy favicon asset
+│   ├── logo.png                      # FlowState star for navigation and previews
+│   ├── favicon.png                   # Browser tab icon
+│   ├── favicon.ico                   # Browser tab icon fallback
+│   ├── favicon.jpg                   # JPEG variant of the current icon
 │   ├── icons.svg
 │   ├── robots.txt
 │   └── sitemap.xml
